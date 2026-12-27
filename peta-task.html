@@ -8,86 +8,142 @@
 body{margin:0;background:#e6ecea}
 /* ワークスペースへ移植するときは #petatask の中だけを持っていけば、他のタブのCSSとぶつかりません */
 #petatask{
-  --bg:#e6ecea;--sheet:#fff;--ink:#1d2b2a;--sub:#566664;--line:#c9d4d1;--main:#0c5f5a;--main-soft:#d8eae7;
-  --stale:#ffe9a8;--stale-ink:#6b4700;--late:#b3261e;--late-soft:#fbe3e0;
-  color:var(--ink);background:var(--bg);min-height:100vh;box-sizing:border-box;padding:16px 20px 72px;
+  --bg:#f3f6f8;--sheet:#fff;--ink:#1c2938;--sub:#53636f;--line:#d3dce3;--col:#e6ecf0;--main:#17527c;--main-soft:#dceaf5;
+  --sky:#d5e8f5;--stale:#ffe9a8;--stale-ink:#6b4700;--late:#b3261e;--late-soft:#fbe3e0;--wait:#8a4a00;
+  color:var(--ink);background:var(--bg);min-height:100vh;box-sizing:border-box;padding:0 24px 72px;
   font:15px/1.6 "Yu Gothic UI","Meiryo","Hiragino Sans","Noto Sans CJK JP",sans-serif;color-scheme:light;
   *{box-sizing:border-box}
   button,input,select,textarea{font:inherit;color:inherit}
-  button{cursor:pointer;background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:5px 12px;white-space:nowrap}
+  button{cursor:pointer;background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:4px 12px;white-space:nowrap}
   button:hover{border-color:var(--main)}
   button.primary{background:var(--main);border-color:var(--main);color:#fff}
-  button[aria-pressed=true],button[aria-selected=true]{background:var(--main);color:#fff;border-color:var(--main)}
   :focus-visible{outline:3px solid #e58a00;outline-offset:2px}
-  input,select,textarea{background:#fff;border:1px solid #93a5a1;border-radius:6px;padding:6px 10px;min-width:0}
+  input,select,textarea{background:#fff;border:1px solid #8b9aa5;border-radius:6px;padding:6px 10px;min-width:0}
   [hidden]{display:none!important}
-  .bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:12px}
-  .bar h1{font-size:19px;margin:0 8px 0 0}
   .grow{flex:1}
-  .conn{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--sheet);border-radius:8px;padding:8px 14px;margin-bottom:12px}
-  .conn.err{background:var(--late-soft)}
+  .topbar{display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;margin:0 -24px;padding:0 24px;background:var(--sheet);border-bottom:1px solid var(--line)}
+  .topbar h1{font-size:18px;margin:0;padding:10px 0}
+  .tabs{display:flex;align-self:stretch}
+  .tabs button{border:0;border-radius:0;background:none;padding:10px 14px;border-bottom:3px solid transparent;color:var(--sub)}
+  .tabs button:hover{color:var(--ink)}
+  .tabs button[aria-pressed=true]{color:var(--main);border-color:var(--main);font-weight:700}
+  .topbar .r{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 0}
+  .seg{display:inline-flex;align-items:center}
+  .seg button{border-radius:0;margin-left:-1px;padding:4px 10px}
+  .seg button:first-of-type{border-radius:6px 0 0 6px;margin-left:0}
+  .seg button:last-of-type{border-radius:0 6px 6px 0}
+  .seg button[aria-pressed=true],.row button[aria-pressed=true]{background:var(--main);border-color:var(--main);color:#fff;position:relative}
+  .seg>span{font-size:13px;color:var(--sub);margin-right:8px}
+  .conn{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13px;color:var(--sub);padding:8px 0}
+  .conn.err{background:var(--late-soft);color:var(--late);border-radius:6px;padding:8px 12px;margin:8px 0}
   .conn p{margin:0;flex:1 1 320px}
-  .add{background:var(--sheet);border-radius:8px;padding:12px 14px;margin-bottom:12px}
+  .conn button{padding:2px 10px;color:var(--ink)}
+  .conn button.primary{color:#fff}
   .add form{display:flex;gap:8px}
-  .add input{flex:1;font-size:17px;padding:9px 12px}
-  .hint{color:var(--sub);font-size:13px;margin-top:6px;min-height:21px}
+  .add input{flex:1;font-size:17px;padding:8px 14px}
+  .add button{padding:4px 20px}
+  .hint{color:var(--sub);font-size:13px;margin:4px 2px 8px;min-height:21px}
   .tray{margin-bottom:12px}
   .tray>p{margin:0 0 6px;font-size:13px;color:var(--sub)}
   .notes{display:flex;flex-wrap:wrap;gap:10px}
-  .note{width:210px;text-align:left;white-space:normal;border:0;border-radius:2px;padding:10px 12px;box-shadow:0 1px 3px #0003;cursor:grab}
-  .note small{display:block;color:#4b5250;margin-top:4px}
+  .note{width:210px;text-align:left;white-space:normal;border:0;border-radius:2px;padding:8px 12px;box-shadow:0 1px 3px #0003;cursor:grab;font-size:14px}
+  .note small{display:block;color:#4b5250}
   .note:disabled{opacity:.6;cursor:default}
+  .tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:10px}
+  .tools h2{font-size:16px;margin:0}
   .alert{background:var(--stale);color:var(--stale-ink);border:0;font-weight:600}
   .alert[aria-pressed=true]{background:var(--stale-ink);color:#fff}
-  .board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
-  .col{background:#d6e0dd;border-radius:8px;padding:10px;min-height:220px}
+  /* 顔ぶれ：受け取れる人ほど高く浮く */
+  .rail{display:flex;flex-wrap:wrap;justify-content:center;gap:0 4px;background:var(--sky);border-radius:8px;border-bottom:4px solid #9db7c9;margin-bottom:14px;padding:0 6px}
+  .person{flex:1 1 78px;max-width:130px;height:128px;padding:0;border:0;background:none;border-radius:6px;position:relative;font-size:13px;line-height:1.3;color:var(--ink)}
+  .person .up{position:absolute;left:0;right:0;top:calc((10 - var(--l))*4.4px + 5px);transition:top .5s cubic-bezier(.3,.7,.3,1)}
+  .face{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;margin:0 auto;font-size:16px;font-weight:700;color:var(--ink);background:#fff;border:2px solid var(--main)}
+  .person *{pointer-events:none}
+  .person .str{width:1px;height:6px;background:#6f8798;margin:0 auto}
+  .person b{display:block;font-weight:600}
+  .person small{display:block;font-size:12px;color:#41525f}
+  .person.low .face{border-color:#a85b00;background:#fff3df}
+  .person.pre .up{outline:2px dashed #a85b00;outline-offset:2px;border-radius:8px}
+  .person.pre small{color:var(--wait);font-weight:700}
+  .person[aria-pressed=true]{background:#fff}
+  .person:hover{background:#ffffff80}
+  .person .dot{position:absolute;left:calc(50% + 10px);top:-3px;margin:0;background:#a85b00}
+  .cnt{color:var(--sub);font-weight:400;font-size:13px}
+  .board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start}
+  .col,.sec{background:var(--col);border-radius:8px;padding:10px}
+  .col{min-height:180px}
+  .sec{margin-bottom:14px;padding:12px}
   .col.over{outline:3px dashed var(--main);outline-offset:-3px}
   .col h2,.sec h2{font-size:15px;margin:0 2px 8px;display:flex;gap:8px;align-items:baseline}
-  .cnt{color:var(--sub);font-weight:400;font-size:13px}
-  .card{position:relative;background:var(--sheet);border-radius:3px;padding:10px 12px;margin-bottom:10px;box-shadow:0 1px 2px #0003;cursor:pointer;overflow-wrap:anywhere}
-  .card:hover{box-shadow:0 3px 9px #0003}
-  .card .t{font-weight:600;padding-right:34px}
+  .card{position:relative;background:var(--sheet);border-radius:4px;padding:9px 12px;margin-bottom:8px;box-shadow:0 1px 2px #1c293830;cursor:pointer;overflow-wrap:anywhere}
+  .card:hover{box-shadow:0 3px 9px #1c293840}
+  .card .t{font-weight:600;padding-right:34px;line-height:1.45}
   .card.done .t{color:var(--sub);font-weight:400}
+  .size{display:inline-block;border:1px solid #8b9aa5;border-radius:3px;font-size:12px;line-height:17px;padding:0 5px;color:var(--ink)}
   /* 動きがない付箋は、はがれかける */
-  .card.stale{background:var(--stale);transform:rotate(-1.3deg);transform-origin:12px 0;box-shadow:2px 6px 10px #0004;clip-path:none}
+  .card.stale{background:var(--stale);transform:rotate(-1.3deg);transform-origin:12px 0;box-shadow:2px 6px 10px #0004}
   .card.stale:hover,.card.stale:focus-within{transform:none}
-  .meta{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:13px;color:var(--sub);margin-top:4px}
+  .meta{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:13px;color:var(--sub);margin-top:3px;align-items:center}
   .meta .late{color:var(--late);font-weight:700}
   .stale .meta{color:var(--stale-ink)}
-  .st{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:8px;font-size:13px;color:var(--stale-ink);font-weight:600}
-  .st button{padding:2px 10px;font-weight:400;color:var(--ink)}
-  .ok{position:absolute;top:8px;right:8px;width:28px;height:28px;padding:0;border-radius:50%;color:var(--sub);line-height:1}
+  .st{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px;font-size:13px;color:var(--stale-ink);font-weight:600}
+  .st button{padding:1px 10px;font-weight:400;color:var(--ink)}
+  .ok{position:absolute;top:8px;right:8px;width:26px;height:26px;padding:0;border-radius:50%;color:var(--sub);line-height:1}
   .done .ok{background:var(--main);color:#fff}
   .empty{color:var(--sub);font-size:14px;margin:6px 2px 10px}
-  .today{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px;align-items:start}
-  .sec{background:#d6e0dd;border-radius:8px;padding:12px;margin-bottom:12px}
+  .today{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:0 14px;align-items:start}
+  /* ガント */
+  .gantt{background:var(--sheet);border:1px solid var(--line);border-radius:8px;overflow-x:auto}
+  .gin{min-width:880px}
+  .grow1{display:grid;grid-template-columns:168px minmax(0,1fr);border-top:1px solid var(--line)}
+  .grow1.head{border:0;font-size:12px;color:var(--sub);position:sticky;top:0}
+  .who{display:flex;gap:8px;align-items:center;padding:6px 10px;border-right:1px solid var(--line);text-align:left;font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+  .who .face{width:28px;height:28px;font-size:13px;margin:0;flex:none}
+  .who b{display:block;font-size:14px}
+  button.who{border-width:0 1px 0 0;border-radius:0;white-space:normal}
+  .low .face{border-color:#a85b00;background:#fff3df}
+  .track{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-auto-rows:30px;gap:4px 0;padding:6px 0;position:relative;align-content:start;min-height:42px}
+  .track i{position:absolute;top:0;bottom:0;left:calc(var(--i)*100%/var(--n));width:calc(100%/var(--n));border-left:1px solid #e6ecf0}
+  .track i.mon{border-color:#b4c2cc}
+  .track i.now,.head .now{background:#eaf3fa}
+  .head .track{grid-auto-rows:auto;padding:0;min-height:0}
+  .head .track span{text-align:center;padding:5px 0;border-left:1px solid #e6ecf0}
+  .head .now{color:var(--main);font-weight:700}
+  .gb{z-index:1;margin:0 3px;border:1px solid var(--main);border-radius:4px;background:var(--main);color:#fff;padding:0 8px;text-align:left;font-size:13px;line-height:28px;overflow:hidden;text-overflow:ellipsis;cursor:grab;min-width:0}
+  .gb.todo{background:var(--main-soft);color:var(--ink)}
+  .gb.tent{border-style:dashed}
+  .gb.doing.tent{border-style:solid;outline:1px dashed #fff;outline-offset:-4px}
+  .gb:focus-visible{outline:3px solid #e58a00;outline-offset:1px}
+  .gb.wait{background:repeating-linear-gradient(135deg,#fff 0 6px,#e8edf1 6px 12px);color:var(--ink);border-color:#8b9aa5}
+  .gb.done{background:#e6ecf0;color:var(--sub);border-color:transparent}
+  .gb.over{border-right:5px solid var(--late)}
+  .gb.stale{background:var(--stale);color:var(--stale-ink);border-color:#c99a2e}
+  .ghost{z-index:2;margin:0 3px;border:2px dashed #a85b00;border-radius:4px;background:#fff3dfb0;pointer-events:none}
+  .chips{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:0 8px 8px;font-size:12px;color:var(--sub)}
+  .chips .gb{line-height:22px;margin:0;max-width:220px;font-size:12px}
+  .legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--sub);margin:8px 2px}
+  .legend .gb{display:inline-block;width:30px;height:15px;vertical-align:-2px;margin:0 6px 0 0;padding:0;cursor:default}
   .log{background:var(--sheet);border-radius:8px;padding:6px 16px;margin:0;list-style:none}
   .log li{display:flex;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
   .log li:last-child{border:0}
   .log time{color:var(--sub);flex:none;font-variant-numeric:tabular-nums}
-  dialog{border:0;border-radius:10px;padding:20px 22px;width:min(620px,94vw);max-height:90vh;color:var(--ink);box-shadow:0 12px 40px #0005}
+  dialog{border:0;border-radius:10px;padding:20px 22px;width:min(640px,94vw);max-height:90vh;color:var(--ink);box-shadow:0 12px 40px #0005}
   dialog::backdrop{background:#10201e80}
   dialog h2{margin:0 0 12px;font-size:18px}
   dialog label{display:block;font-size:13px;color:var(--sub);margin-bottom:10px}
   dialog label input,dialog label textarea{display:block;width:100%;font-size:15px;color:var(--ink);margin-top:2px}
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+  .two{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px}
   .row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
   dialog .log{padding:0;margin-top:10px;font-size:14px}
   dialog h3{font-size:14px;margin:16px 0 6px}
   .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:8px;padding:8px 14px;display:flex;gap:14px;align-items:center;z-index:9;max-width:92vw}
   .toast button{background:none;color:#ffe08a;border-color:#ffe08a}
-  .dropmask{position:fixed;inset:0;background:#0c5f5ae0;color:#fff;display:grid;place-items:center;font-size:24px;font-weight:700;z-index:8;pointer-events:none}
+  .dropmask{position:fixed;inset:0;background:#17527ce0;color:#fff;display:grid;place-items:center;font-size:24px;font-weight:700;z-index:8;pointer-events:none}
   .dot{display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;border-radius:10px;background:var(--late);color:#fff;font-size:12px;line-height:20px;text-align:center;font-weight:700}
   .inbox{margin-bottom:12px}
   .mail{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff1a6;border-radius:3px;padding:10px 14px;margin-bottom:8px;box-shadow:0 2px 6px #0003}
   .mail p{margin:0;flex:1 1 260px;overflow-wrap:anywhere}
   .catch{font-weight:700}
-  .rail{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-  .rail button{position:relative;display:flex;align-items:center;gap:6px;padding:4px 10px 4px 5px;border-radius:20px}
-  .rail button:first-child{padding-left:12px}
-  .rail [aria-pressed=true] .cnt{color:#fff}
-  .rail .dot{margin-left:0;background:#a85b00}
-  .face{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--ink)}
   .card.flying{outline:2px dashed #a85b00;outline-offset:-2px}
   .throw{display:flex;gap:10px;align-items:center;margin-top:6px;font-size:13px;font-weight:700;color:#8a4a00}
   .got{color:var(--main);font-weight:700}
@@ -95,7 +151,7 @@ body{margin:0;background:#e6ecea}
   .clap button{padding:1px 9px;font-size:13px;color:var(--ink)}
   .clap button:disabled{cursor:default;color:var(--sub);border-color:transparent;background:none;padding-left:0}
   .wide{grid-column:1/-1}
-  .wide .sec{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 12px}
+  .wide .sec{margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 12px}
   .wide .sec h2{grid-column:1/-1}
   .steps{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px}
   .steps li{position:relative;background:var(--main-soft);border-radius:6px;padding:6px 10px;font-size:13px;line-height:1.45}
@@ -118,16 +174,16 @@ body{margin:0;background:#e6ecea}
   .stage .top{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:#c6d5d2}
   .stage .top b{color:#ffe08a}
   .stage .ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-  .stage button{background:#33443f;border-color:#5b6e69;color:#fff;padding:3px 10px;font-size:13px}
+  .stage button{background:#2f4052;border-color:#5b6d80;color:#fff;padding:3px 8px;font-size:13px}
   .stage button:hover{border-color:#ffe08a}
   .stage button[aria-current=true]{background:#ffe08a;color:var(--ink);border-color:#ffe08a;font-weight:700}
   .stage button.go{background:#fff;color:var(--ink);font-weight:700}
   .cursor{position:fixed;left:0;top:0;z-index:11;pointer-events:none;width:26px;height:26px;transition:transform .65s cubic-bezier(.4,.1,.2,1);filter:drop-shadow(0 2px 3px #0006)}
   .cursor.hit::after{content:"";position:absolute;left:-16px;top:-16px;width:34px;height:34px;border-radius:50%;border:3px solid #e58a00;animation:pt-hit .45s both}
-  .scene{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:#0c5f5ae6;color:#fff;font-size:30px;font-weight:700;pointer-events:none;animation:pt-scene 1.5s both}
+  .scene{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:#17527ce6;color:#fff;font-size:30px;font-weight:700;pointer-events:none;animation:pt-scene 1.5s both}
   .spot{outline:4px solid #e58a00!important;outline-offset:3px;border-radius:6px}
-  @media(max-width:900px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.today{grid-template-columns:minmax(0,1fr)}}
-  @media(max-width:560px){padding:12px 12px 72px;.board{grid-template-columns:minmax(0,1fr)}.col{min-height:0}.two{grid-template-columns:1fr}}
+  @media(max-width:1000px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.today{grid-template-columns:minmax(0,1fr)}}
+  @media(max-width:560px){padding:0 12px 72px;.topbar{margin:0 -12px;padding:0 12px}.tabs button{padding:8px 9px}.board{grid-template-columns:minmax(0,1fr)}.col{min-height:0}.two{grid-template-columns:1fr}}
   @media(prefers-reduced-motion:no-preference){.card{transition:transform .15s,box-shadow .15s}}
 }
 @keyframes pt-pop{0%{opacity:0;scale:.5}15%{opacity:1;scale:1.15}25%,80%{opacity:1;scale:1}100%{opacity:0}}
@@ -204,18 +260,19 @@ let openId = null, savedHandle = null, usedNotes = new Set();
 const myName = () => me || 'あなた';
 
 /* ---------- イベント → タスク ---------- */
-const FIELDS = ['title','assignee','due','status','waitFor','archived'];
+const FIELDS = ['title','assignee','due','status','waitFor','archived','size','start'];
 const okEvent = e => e && e.v === 1 && typeof e.id === 'string' && typeof e.task === 'string' && Number.isFinite(e.seq) &&
   Number.isFinite(e.ts) && typeof e.by === 'string' && typeof e.type === 'string' && e.data && typeof e.data === 'object';
 function rebuild(){
-  tasks = new Map();
+  tasks = new Map(); moods = new Map();
   // seq は「それまでに見えていた最大値＋1」。PCの時計がずれていても操作の順が保てる
   const list = [...events.values()].sort((a,b) => a.seq-b.seq || a.ts-b.ts || (a.id<b.id?-1:1));
   for (const e of list) {
+    if (e.type === 'mood') { if (MOOD[e.data.level]) moods.set(e.by, { level:e.data.level, ts:Math.min(e.ts, now()) }); continue; }
     let t = tasks.get(e.task);
     if (e.type === 'create') {
       if (t) continue;
-      t = { id:e.task, title:'', assignee:'', due:'', status:'todo', waitFor:'', archived:false, by:e.by, moved:0, log:[], steps:[], giver:'', gaveAt:0, caught:0, doneAt:0, thanks:[] };
+      t = { id:e.task, title:'', assignee:'', due:'', status:'todo', waitFor:'', archived:false, size:'', start:'', by:e.by, moved:0, log:[], steps:[], giver:'', gaveAt:0, caught:0, doneAt:0, thanks:[] };
       tasks.set(e.task, t);
     }
     if (!t || !['create','set','comment','ping','catch','thanks'].includes(e.type)) continue;   // 知らない種類は無視（新しい版との混在用）
@@ -225,6 +282,8 @@ function rebuild(){
       t[f] = f === 'archived' ? !!e.data[f] : String(e.data[f] ?? '');
     if (!LABEL[t.status]) t.status = 'todo';
     if (!/^\d{4}-\d\d-\d\d$/.test(t.due)) t.due = '';
+    if (!/^\d{4}-\d\d-\d\d$/.test(t.start)) t.start = '';
+    if (!SIZE[t.size]) t.size = '';
     // 人に振ったら、相手が「キャッチ！」を押すか、そのタスクを動かすまでキャッチ待ち
     if (e.type === 'create' || t.assignee !== before.assignee) {
       t.giver = e.by; t.gaveAt = e.ts; t.caught = !t.assignee || t.assignee === e.by ? e.ts : 0;
@@ -264,7 +323,7 @@ function setTask(t, patch, msg){
 const move = (t, status) => setTask(t, { status }, `「${short(t.title)}」を${LABEL[status]}へ`);
 const short = s => s.length > 18 ? s.slice(0,18)+'…' : s;
 function addTask(data, id = uid()){
-  commit('create', id, { title:data.title, assignee:data.assignee ?? myName(), due:data.due||'', status:data.status||'todo', source:data.source||'' });
+  commit('create', id, { title:data.title, assignee:data.assignee ?? myName(), due:data.due||'', start:data.start||'', size:data.size||'', status:data.status||'todo', source:data.source||'' });
   return id;
 }
 function addFromSticky(s, status){
@@ -281,10 +340,14 @@ function addFromSticky(s, status){
 /* ---------- 1行入力の読み取り ---------- */
 // 空白で区切った単語だけを担当・期限として扱う（「今日の議事録」は題名のまま）
 function parse(line){
-  const out = { title:'', assignee:undefined, due:'' }, rest = [];
+  const out = { title:'', assignee:undefined, due:'', start:'', size:'' }, rest = [];
   for (const raw of line.trim().split(/[\s\u3000]+/)) {
     const w = raw.normalize('NFKC');
     if (/^@.+/.test(w)) { const n = w.slice(1); out.assignee = n === 'なし' ? '' : n; continue; }
+    const z = !out.size && Object.keys(SIZE).find(k => SIZE[k][0] === w);
+    if (z) { out.size = z; continue; }
+    const two = !out.due && w.split(/[~〜-]/);
+    if (two && two.length === 2) { const a = readDate(two[0]), b = readDate(two[1]); if (a && b && a <= b) { out.start = a; out.due = b; continue; } }
     const d = !out.due && readDate(w);
     if (d) out.due = d; else rest.push(raw);
   }
@@ -323,6 +386,7 @@ async function connect(handle){
     dlg.open && dlg.close();
     rebuild(); idb('put', handle); savedHandle = handle;
     unread = []; await poll(); render();
+    if (!conn.error && !moods.has(me)) commit('mood', '@'+me, {level:'normal'});   // 開いた人は顔ぶれに並ぶ
     return true;
   } catch (err) {
     savedHandle = handle; toast('フォルダを開けませんでした：' + err.message); renderConn(); return false;
@@ -407,8 +471,8 @@ async function pick(){
 
 /* ---------- 画面の骨組み ---------- */
 const inbox = h('section',{class:'inbox','aria-label':'届いたタスク'}), bell = h('button',{'data-k':'bell',onclick:() => openBell()}), app = h('div',{class:'app'});
-const connBox = h('div',{class:'conn'}), main = h('main'), tray = h('section',{class:'tray'}), tabs = h('div',{class:'bar'});
-const quick = h('input',{'aria-label':'タスクを追加',placeholder:'例：見積書を送る @鈴木 12/28',autocomplete:'off'});
+const connBox = h('div',{class:'conn'}), main = h('main'), tray = h('section',{class:'tray'}), tabs = h('nav',{class:'tabs'}), tools = h('div',{class:'tools'}), moodBox = h('div',{class:'seg',role:'group','aria-label':'わたしの余裕'});
+const quick = h('input',{'aria-label':'タスクを追加',placeholder:'例：見積書を送る @鈴木 12/28 小',autocomplete:'off'});
 const hint = h('div',{class:'hint','aria-live':'polite'});
 const nameBtn = h('button',{onclick:() => askName()});
 const setBtn = h('button',{onclick:() => settings()},'設定');
@@ -417,17 +481,18 @@ const toastBox = h('div',{class:'toast',hidden:true,role:'status'});
 const dlg = h('dialog',{onclose:() => { openId = null; }});
 const names = h('datalist',{id:'pt-names'});
 app.append(
-  h('header',{class:'bar'}, h('h1',{},'ペタタスク'), h('span',{class:'grow'}), bell, nameBtn, setBtn), connBox,
+  h('header',{class:'topbar'}, h('h1',{},'ペタタスク'), tabs, h('span',{class:'grow'}), h('div',{class:'r'}, moodBox, bell, nameBtn, setBtn)), connBox,
   h('div',{class:'add'}, h('form',{onsubmit:e => { e.preventDefault(); addLine(); }}, quick, h('button',{class:'primary'},'追加')), hint),
-  tray, inbox, tabs, main);
+  tray, inbox, tools, main);
 ROOT.append(app, dlg, names, mask, toastBox);
 const openDlg = () => { if (!dlg.open) tour ? dlg.show() : dlg.showModal(); };   // デモ中は操作バーを使えるように modal にしない
 
 function showHint(){
   const v = quick.value.trim();
-  if (!v) { hint.textContent = '「@名前」で担当、「12/28」「明日」「金曜」で期限。議事録などを複数行貼ると、1行が1件になります。'; return; }
+  if (!v) { setPreview(null); hint.textContent = '「@名前」で担当、「12/28」「金曜」で期限、「大」「中」「小」で大きさ。議事録を複数行貼ると、1行が1件になります。'; return; }
   const p = parse(v);
-  hint.textContent = p.title ? `担当：${(p.assignee ?? myName()) || 'なし'}　期限：${p.due ? md(p.due) : 'なし'}　題名：${p.title}` : '題名も書いてください';
+  setPreview(p.assignee && people().includes(p.assignee) ? p.assignee : null, daysOf(p));
+  hint.textContent = p.title ? `担当：${(p.assignee ?? myName()) || 'なし'}　期限：${p.due ? md(p.due) : 'なし'}　大きさ：${p.size ? SIZE[p.size][0] : '未設定'}　題名：${p.title}` : '題名も書いてください';
 }
 function addLine(){
   const p = parse(quick.value);
@@ -458,12 +523,15 @@ function toast(msg, undo){
 /* ---------- 描画 ---------- */
 function renderConn(){
   nameBtn.textContent = '名前：' + myName();
+  const f = document.activeElement?.dataset?.mood;
+  moodBox.replaceChildren(h('span',{},'わたしは'), ...Object.entries(MOOD).map(([k,l]) => h('button',{'data-mood':k,'aria-pressed':String(moodOf(myName())===k),onclick:() => { commit('mood', '@'+myName(), {level:k}); toast(`「${l}」とみんなに伝えました${k === 'normal' ? '' : '。平日5日で「ふつう」に戻ります'}`); }}, l)));
+  if (f) moodBox.querySelector(`[data-mood=${f}]`).focus();
   connBox.classList.toggle('err', !!conn.error);
   const re = savedHandle && mode === 'demo' && h('button',{class:'primary',onclick:() => connect(savedHandle)}, '前回のフォルダを開く');
   if (tour) return connBox.replaceChildren(h('p',{}, h('b',{},'共有フォルダ（デモ）　'), `ファイル ${events.size}件`, tour.last && h('span',{class:'file'}, `＋ ${tour.last.ts}_${tour.last.id.slice(0,6)}….json`), tour.last && `${tour.last.by}の操作`));
   if (mode === 'demo') connBox.replaceChildren(
     h('p',{}, h('b',{},'お試し中。'),'自由に触ってください（保存されません）。共有フォルダをこの画面にドラッグすると、みんなで使えます。'),
-    h('button',{class:re?'':'primary',onclick:() => startTour()},'▶ デモを見る（約2分）'), re || '', h('button',{onclick:pick},'フォルダを選ぶ'));
+    h('button',{class:re?'':'primary',onclick:() => startTour()},'▶ デモを見る（約2分半）'), re || '', h('button',{onclick:pick},'フォルダを選ぶ'));
   else connBox.replaceChildren(h('p',{role:'status'}, conn.error
       ? `共有フォルダに届きません。自動でやり直しています。${pending.length ? `未保存 ${pending.length}件。このタブを閉じないでください。` : ''}（${conn.error}）`
       : `「${conn.name}」につながっています。${pending.length ? `保存中 ${pending.length}件` : '保存済み'}${conn.bad ? `　読めないファイル ${conn.bad}件` : ''}`),
@@ -472,26 +540,34 @@ function renderConn(){
 function render(){
   if (dragging) { dirty = true; return; }
   const key = document.activeElement?.dataset?.k;
-  const old = new Map([...main.querySelectorAll('.board .card')].map(c => [c.dataset.k, c.getBoundingClientRect()]));
+  const old = new Map([...main.querySelectorAll('.board .card,.track .gb')].map(c => [c.dataset.k, c.getBoundingClientRect()]));
   renderConn(); renderTray(); renderInbox(); renderTabs(); renderBell();
+  preview = null;
   names.replaceChildren(...people().map(n => h('option',{value:n})));
-  main.replaceChildren(view === 'today' ? viewToday() : view === 'board' ? viewBoard() : viewLog());
+  main.replaceChildren(view === 'today' ? viewToday() : view === 'board' ? viewBoard() : view === 'gantt' ? viewGantt() : viewLog());
   if (key) ROOT.querySelector(`[data-k="${CSS.escape(key)}"]`)?.focus({preventScroll:true});
+  if (quick.value.trim()) showHint();
   if (openId) refreshDetail();
   // 列を移ったカードを、元の場所からすべらせる
-  if (old.size && !calm()) for (const c of main.querySelectorAll('.board .card')) {
+  if (old.size && !calm()) for (const c of main.querySelectorAll('.board .card,.track .gb')) {
     const a = old.get(c.dataset.k), b = c.getBoundingClientRect();
-    if (a && Math.abs(a.left-b.left) > 40) { c.style.zIndex = 2; c.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px)`},{transform:'none'}], {duration:550,easing:'cubic-bezier(.3,.8,.3,1)'}); }
+    if (a && (Math.abs(a.left-b.left) > 40 || (view === 'gantt' && Math.abs(a.top-b.top) > 30))) { c.style.zIndex = 2; c.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px)`},{transform:'none'}], {duration:550,easing:'cubic-bezier(.3,.8,.3,1)'}); }
   }
 }
-const people = () => tour ? DEPT : [...new Set([myName(), ...live().map(t => t.assignee)])].filter(Boolean).sort((a,b) => (b===myName())-(a===myName()) || a.localeCompare(b,'ja'));
+const people = () => tour ? DEPT : [...new Set([myName(), ...moods.keys(), ...live().map(t => t.assignee)])].filter(Boolean).sort((a,b) => (b===myName())-(a===myName()) || a.localeCompare(b,'ja'));
 function renderTabs(){
   const n = live().filter(isStale).length;
-  const tab = (v,l) => h('button',{'aria-pressed':String(view===v),'data-k':'v'+v,onclick:() => { view = v; onlyStale = false; render(); }}, l);
+  const btn = (k,on,l,fn) => h('button',{'aria-pressed':String(on),'data-k':k,onclick:() => { fn(); render(); }}, l);
+  const tab = (v,l) => btn('v'+v, view===v, l, () => { view = v; onlyStale = false; });
   if (who && !people().includes(who)) who = '';
-  tabs.replaceChildren(tab('today','今日のわたし'), tab('board','ボード'), tab('log','最近の動き'),
+  tabs.replaceChildren(tab('today','今日のわたし'), tab('board','ボード'), tab('gantt','ガント'), tab('log','動き'));
+  const g = view === 'gantt', head = { today:'', board:'いま受け取れる人ほど、高く浮いています', gantt:'空いているマスが、受け取れる余地です', log:'' }[view];
+  tools.replaceChildren(head ? h('h2',{}, head) : '',
     n ? h('button',{class:'alert','data-k':'stale','aria-pressed':String(onlyStale),onclick:() => { onlyStale = !onlyStale; if (onlyStale) { view = 'board'; who = ''; } render(); }}, `はがれかけ ${n}件`) : '',
+    who && view !== 'today' ? h('button',{'data-k':'all',onclick:() => { who = ''; render(); }}, `${who}さんだけ表示中 ×`) : '',
     h('span',{class:'grow'}),
+    g ? h('div',{class:'seg'}, btn('gp', gMode==='person', '人別', () => { gMode = 'person'; store.set('gMode', gMode); }), btn('gt', gMode==='task', 'タスク別', () => { gMode = 'task'; store.set('gMode', gMode); })) : '',
+    g ? h('div',{class:'seg'}, h('button',{'data-k':'g-','aria-label':'1週前',onclick:() => { gShift--; render(); }}, '◀'), h('button',{'data-k':'g0',onclick:() => { gShift = 0; render(); }}, '今週'), h('button',{'data-k':'g+','aria-label':'1週後',onclick:() => { gShift++; render(); }}, '▶')) : '',
     h('button',{'data-k':'rep',onclick:report}, '1週間の報告文をコピー'));
 }
 function card(t, showWho = true){
@@ -499,13 +575,14 @@ function card(t, showWho = true){
   const el = h('div',{class:`card${st?' stale':''}${done?' done':''}${uncaught(t)?' flying':''}`,draggable:'true',tabindex:'0',role:'button','data-k':t.id,
     onclick:() => detail(t.id),
     onkeydown:e => { if (e.target === el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); detail(t.id); } },
-    ondragstart:e => { dragging = true; e.dataTransfer.setData('application/x-peta-task', t.id); e.dataTransfer.effectAllowed = 'move'; },
+    ondragstart:startDrag(t),
     ondragend:endDrag },
     h('div',{class:'t'}, t.title),
     h('button',{class:'ok',title:done?'やってるに戻す':'できた！','aria-label':done?`「${t.title}」をやってるに戻す`:`「${t.title}」をできたにする`,
       onclick:e => { e.stopPropagation(); move(t, done?'doing':'done'); }}, '✓'),
     h('div',{class:'meta'},
       t.giver && t.giver !== t.assignee && t.assignee ? h('span',{}, `${t.giver} → ${t.assignee}`, t.caught ? h('span',{class:'got'},' ✓キャッチ') : '') : showWho && h('span',{}, t.assignee || '担当なし'),
+      t.size && h('span',{class:'size',title:`大きさ：${SIZE[t.size][0]}（約${daysOf(t)}日）`}, SIZE[t.size][0]),
       t.due && h('span',{class:isLate(t)?'late':''}, `${md(t.due)}まで${isLate(t)?'（期限切れ）':t.due===today()&&!done?'（今日）':''}`),
       t.status === 'wait' && h('span',{}, `${t.waitFor || '相手未記入'} 待ち`),
       done && t.doneAt && h('span',{}, took(t))),
@@ -524,16 +601,129 @@ function renderInbox(){
     h('p',{}, h('b',{}, `${t.giver}さんから届きました`), h('br'), t.title, t.due && `（${md(t.due)}まで）`), catchBtn(t), h('button',{onclick:() => detail(t.id)}, '中を見る'))),
     l.length > 3 ? h('p',{class:'empty'}, `ほか${l.length-3}件。「次の候補」にもあります。`) : '');
 }
-// 顔ぶれ：だれが何件持っているか。押すとその人で絞り込む
+/* ---------- 余力（揚力） ----------
+   今日から平日10日ぶんを上限に、受け持っているタスクの大きさを引く。
+   「待ち」は手が空くので数えない。本人の申告があれば、計算より申告を優先する。 */
+const SIZE = { s:['小',1], m:['中',3], l:['大',5] };
+const MOOD = { easy:'余裕あり', normal:'ふつう', full:'手いっぱい' };
+const WINDOW = 10;
+const daysOf = t => (SIZE[t.size] || SIZE.s)[1];        // 大きさ未設定は「小」とみなす
+const toDate = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const toWeekday = (s, step = 1) => { const d = toDate(s); while (d.getDay()%6 === 0) d.setDate(d.getDate()+step); return ymd(d); };
+function addWd(s, n){ const d = toDate(s), step = Math.sign(n); while (n) { d.setDate(d.getDate()+step); if (d.getDay()%6) n -= step; } return ymd(d); }
+const maxS = (a,b) => a > b ? a : b;
+// ガントに置く期間。開始日がなければ期限から逆算した仮置き（tent）、どちらもなければ null
+function plan(t){
+  const n = daysOf(t), td = toWeekday(today());
+  if (t.status === 'done') { const a = t.steps.find(s => s[0] === LABEL.doing) || t.steps[0], e = toWeekday(ymd(new Date(t.doneAt || t.moved)), -1), s = toWeekday(ymd(new Date(a[2]))); return { s:s > e ? e : s, e, tent:false }; }
+  if (t.start) { const s = toWeekday(t.start); return { s, e:maxS(addWd(s, n-1), td), tent:false }; }
+  if (t.due) {
+    const e = toWeekday(t.due, -1), s = addWd(e, 1-n);
+    if (s >= td) return { s, e, tent:true };
+    return t.status === 'todo' ? { s:td, e:addWd(td, n-1), tent:true } : { s, e:maxS(e, td), tent:true };
+  }
+  return t.status === 'doing' ? { s:td, e:addWd(td, n-1), tent:true } : null;
+}
+function loadOf(t){
+  if (t.status === 'done' || t.status === 'wait') return 0;
+  const p = plan(t); if (!p) return daysOf(t);
+  const a = maxS(p.s, toWeekday(today())), last = addWd(toWeekday(today()), WINDOW-1), b = p.e < last ? p.e : last;
+  let n = 0; for (let d = a; d <= b; d = addWd(d, 1)) n++;
+  return Math.min(n, daysOf(t));
+}
+let moods = new Map();
+const moodOf = p => { const m = moods.get(p); return m && weekdaysSince(m.ts) < 5 ? m.level : 'normal'; };   // 申告は平日5日で「ふつう」に戻る
+function liftOf(p, extra = 0){
+  const f = Math.max(0, WINDOW - extra - live().filter(t => t.assignee === p).reduce((a,t) => a+loadOf(t), 0)), m = moodOf(p);
+  return m === 'full' ? Math.min(f, 1) : m === 'easy' ? Math.max(f, 7-extra) : f;
+}
+const liftWord = (p, l) => moodOf(p) === 'full' ? '手いっぱい' : l >= 7 ? '余裕あり' : l >= 4 ? '受け取れる' : l >= 1 ? 'あと少し' : 'いっぱい';
+let preview = null, drag = null;     // preview: 載せる前の沈み具合　drag: いま持っているもの
+function applySky(){
+  for (const el of main.querySelectorAll('.person')) {
+    const p = el.dataset.p, on = preview && preview.name === p, l = liftOf(p, on ? preview.days : 0);
+    el.style.setProperty('--l', l); el.classList.toggle('low', l < 4); el.classList.toggle('pre', !!on);
+    el.querySelector('small').textContent = on ? `${l >= 4 ? '載せても' : '載せると'}${liftWord(p,l)}` : liftWord(p,l);
+  }
+}
+function setPreview(name, days){ if (preview?.name === name && preview?.days === days) return; preview = name ? { name, days } : null; applySky(); }
+function give(t, name){ if (t && t.assignee !== name) setTask(t, { assignee:name }, `「${short(t.title)}」を${name}さんに振りました`); }
 function rail(){
   const all = live().filter(t => t.status !== 'done');
-  return h('div',{class:'rail',role:'group','aria-label':'担当で絞り込み'},
-    h('button',{'aria-pressed':String(!who),'data-k':'p',onclick:() => { who = ''; render(); }}, '全員'),
-    people().map(p => { const a = all.filter(t => t.assignee === p), u = a.filter(uncaught).length;
-      return h('button',{'aria-pressed':String(who===p),'data-k':'p:'+p,title:`${p}：${a.length}件${u?`（キャッチ待ち ${u}件）`:''}`,onclick:() => { who = who === p ? '' : p; render(); }},
-        h('span',{class:'face',style:`background:${hue(p)}`}, p.slice(0,1)), p, h('span',{class:'cnt'}, `${a.length}件`), u ? h('span',{class:'dot'}, u) : ''); }));
+  const box = h('div',{class:'rail',role:'group','aria-label':'顔ぶれ。高い人ほど受け取れます。押すとその人で絞り込みます'},
+    people().map(p => { const a = all.filter(t => t.assignee === p), u = a.filter(uncaught).length, l = liftOf(p);
+      const el = h('button',{class:'person','data-p':p,'data-k':'p:'+p,'aria-pressed':String(who===p),title:`${p}：${a.length}件${u?`（キャッチ待ち ${u}件）`:''}`,
+        onclick:() => { who = who === p ? '' : p; render(); },
+        ondragover:e => { if (accepts(e)) { e.preventDefault(); setPreview(p, drag ? (drag.assignee === p ? 0 : drag.days) : 1); } },
+        ondragleave:e => { if (!el.contains(e.relatedTarget)) setPreview(null); },
+        ondrop:e => { if (!accepts(e)) return; e.preventDefault(); e.stopPropagation(); dragging = false; preview = null;
+          const id = e.dataTransfer.getData('application/x-peta-task'), st = e.dataTransfer.getData('application/x-peta-sticky');
+          if (id) give(tasks.get(id), p);
+          else { let s = null; try { s = st ? JSON.parse(st) : { text:e.dataTransfer.getData('text/plain') }; } catch {} if (s) addFromSticky({ ...s, text:s.text+' @'+p }); }
+          drag = null; if (dirty) { dirty = false; render(); } else applySky(); } },
+        h('div',{class:'up'}, h('div',{class:'face'}, p.slice(0,1)), u ? h('span',{class:'dot'}, u) : '', h('div',{class:'str'}), h('b',{}, p), h('small',{}, liftWord(p,l))));
+      el.style.setProperty('--l', l); el.classList.toggle('low', l < 4);
+      return el; }));
+  return box;
 }
-const hue = p => `hsl(${[...p].reduce((a,c) => (a*31+c.codePointAt(0))%360, 7)} 45% 84%)`;
+
+/* ---------- ガント ---------- */
+let gMode = store.get('gMode') || 'person', gShift = 0;
+const GDAYS = 15;
+function ganttDays(){
+  const d = toDate(toWeekday(today())); d.setDate(d.getDate()-d.getDay()+1+gShift*7);
+  const out = []; for (let s = ymd(d); out.length < GDAYS; s = addWd(s, 1)) out.push(s);
+  return out;
+}
+const startDrag = (t, off = 0) => e => { dragging = true; drag = { id:t.id, days:t.status === 'wait' || t.status === 'done' ? 0 : daysOf(t), assignee:t.assignee, off }; e.dataTransfer.setData('application/x-peta-task', t.id); e.dataTransfer.effectAllowed = 'move'; };
+function ganttBar(t, days, p, lane){
+  const off = p && t.due && t.status !== 'done' && p.e > toWeekday(t.due);
+  const b = h('button',{class:`gb ${t.status}${p?.tent?' tent':''}${off?' over':''}${isStale(t)?' stale':''}`,'data-k':t.id,draggable:t.status === 'done' ? 'false' : 'true',
+    title:`${t.title}（${t.assignee||'担当なし'}・${(SIZE[t.size]||['大きさ未設定'])[0]}）${p ? ` ${md(p.s)}〜${md(p.e)}${p.tent?'（仮置き）':''}` : ''}${t.due?` 期限 ${md(t.due)}`:''}${off?' 期限をこえています':''}`,
+    onclick:() => detail(t.id), ondragend:endDrag,
+    ondragstart:e => { const r = b.getBoundingClientRect(), n = p ? days.filter(d => d >= p.s && d <= p.e).length : 1; startDrag(t, p ? Math.floor((e.clientX-r.left)/(r.width/n)) + hiddenBefore(p, days) : 0)(e); }
+  }, t.title);
+  if (p) { const i = days.findIndex(d => d >= p.s), j = days.findLastIndex(d => d <= p.e); b.style.gridColumn = `${i+1}/${j+2}`; b.style.gridRow = lane+1; }
+  return b;
+}
+function hiddenBefore(p, days){ let n = 0; for (let d = p.s; d < days[0] && n < 999; d = addWd(d, 1)) n++; return n; }
+function ganttRow(label, list, days, person){
+  const placed = [], loose = [], ends = [];
+  for (const t of list) { const p = plan(t); if (!p) loose.push(t); else if (p.e >= days[0] && p.s <= days.at(-1)) placed.push([t,p]); }
+  placed.sort((a,b) => a[1].s.localeCompare(b[1].s) || b[1].e.localeCompare(a[1].e));
+  const bars = placed.map(([t,p]) => { let l = ends.findIndex(e => e < p.s); if (l < 0) l = ends.length; ends[l] = p.e; return ganttBar(t, days, p, l); });
+  const td = toWeekday(today()), track = h('div',{class:'track'}, days.map((d,i) => { const c = h('i',{class:(i%5?'':'mon ')+(d===td?'now':'')}); c.style.setProperty('--i', i); return c; }), bars);
+  track.style.setProperty('--n', days.length);
+  const ghost = h('div',{class:'ghost'});
+  const at = e => { const r = track.getBoundingClientRect(); return Math.max(0, Math.min(days.length-1, Math.floor((e.clientX-r.left)/(r.width/days.length)))); };
+  const ok = () => drag && drag.id && (person !== null || list.some(t => t.id === drag.id));
+  track.addEventListener('dragover', e => { if (!ok()) return; e.preventDefault();
+    const t = tasks.get(drag.id), s = addWd(days[at(e)], -drag.off), en = addWd(s, daysOf(t)-1), i = Math.max(0, days.findIndex(d => d >= s)), j = Math.max(i, days.findLastIndex(d => d <= en));
+    ghost.style.gridColumn = `${i+1}/${j+2}`; ghost.style.gridRow = 1; if (!ghost.isConnected) { main.querySelectorAll('.ghost').forEach(x => x.remove()); track.append(ghost); } });
+  track.addEventListener('dragleave', e => { if (!track.contains(e.relatedTarget)) ghost.remove(); });
+  track.addEventListener('drop', e => { if (!ok()) return; e.preventDefault(); dragging = false; ghost.remove();
+    const t = tasks.get(drag.id), patch = { start:addWd(days[at(e)], -drag.off) }; if (person !== null) patch.assignee = person;
+    const moved = person !== null && t.assignee !== person; drag = null;
+    setTask(t, patch, moved ? `「${short(t.title)}」を${person ? person+'さん' : '担当なし'}に移しました` : `「${short(t.title)}」を${md(patch.start)}からにしました`);
+    if (dirty) { dirty = false; render(); } });
+  return h('div',{class:'grow1'+(person && liftOf(person) < 4 ? ' low' : '')}, label, track, loose.length ? h('div',{class:'chips'}, '日程なし', loose.map(t => ganttBar(t, days, null, 0))) : '');
+}
+function viewGantt(){
+  const days = ganttDays(), td = toWeekday(today()), list = live().filter(t => !who || t.assignee === who);
+  const head = h('div',{class:'grow1 head'}, h('div',{class:'who'}, gMode === 'person' ? '担当' : 'タスク（期限の近い順）'), h('div',{class:'track'}, days.map((d,i) => h('span',{class:d===td?'now':''}, i%5 === 0 || d === td ? md(d) : md(d).replace(/^\d+\//,'')))));
+  head.lastChild.style.setProperty('--n', days.length);
+  let rows;
+  if (gMode === 'person') {
+    rows = people().filter(p => !who || p === who).map(p => { const l = liftOf(p);
+      return ganttRow(h('button',{class:'who','data-k':'p:'+p,title:who ? '全員を表示' : `${p}さんだけ表示`,onclick:() => { who = who ? '' : p; render(); }}, h('span',{class:'face'}, p.slice(0,1)), h('span',{}, h('b',{}, p), liftWord(p,l))), list.filter(t => t.assignee === p), days, p); });
+    const none = list.filter(t => !t.assignee && t.status !== 'done');
+    if (none.length) rows.push(ganttRow(h('div',{class:'who'}, h('b',{},'担当なし')), none, days, ''));
+  } else rows = list.filter(t => { if (t.status !== 'done') return true; const p = plan(t); return p.e >= days[0]; }).sort((a,b) => (a.status==='done')-(b.status==='done') || order(a,b) )
+    .map(t => ganttRow(h('div',{class:'who'}, h('span',{}, h('b',{}, short(t.title)), `${t.assignee || '担当なし'}${t.due ? `・${md(t.due)}まで` : ''}`)), [t], days, null));
+  const lg = (c,l) => h('span',{}, h('span',{class:'gb '+c}), l);
+  return h('div',{}, h('div',{class:'gantt',tabindex:'0',role:'region','aria-label':'ガント'}, h('div',{class:'gin'}, head, rows.length ? rows : h('p',{class:'empty',style:'padding:12px'},'タスクはありません。'))),
+    h('div',{class:'legend'}, lg('doing','やってる'), lg('todo','これから'), lg('wait','待ち（余力に数えない）'), lg('todo tent','開始日なし。期限から仮置き'), lg('todo over','期限をこえる'), lg('done','できた')));
+}
 
 /* ---------- お知らせと動き ---------- */
 let unread = [], notices = [];
@@ -588,7 +778,7 @@ function fx(e){
     ROOT.append(n); setTimeout(() => n.remove(), 1500);
   }
 }
-function endDrag(){ dragging = false; ROOT.querySelectorAll('.over').forEach(x => x.classList.remove('over')); if (dirty) { dirty = false; render(); } }
+function endDrag(){ dragging = false; drag = null; if (preview) setPreview(null); main.querySelectorAll('.ghost').forEach(x => x.remove()); ROOT.querySelectorAll('.over').forEach(x => x.classList.remove('over')); if (dirty) { dirty = false; render(); } }
 const section = (title, list, empty, showWho) => h('section',{class:'sec'}, h('h2',{}, title, h('span',{class:'cnt'}, list.length)),
   list.length ? list.map(t => card(t, showWho)) : h('p',{class:'empty'}, empty));
 function viewToday(){
@@ -638,6 +828,8 @@ function say(e, t){
   if ('assignee' in d) out.push(`担当を${d.assignee || 'なし'}に`);
   if ('due' in d) out.push(d.due ? `期限を${/^\d{4}-\d\d-\d\d$/.test(d.due) ? md(d.due) : d.due}に` : '期限をなしに');
   if ('waitFor' in d) out.push(d.waitFor ? `${d.waitFor}待ち` : '待ち相手を消去');
+  if (d.size) out.push(`大きさを${SIZE[d.size]?.[0] || '未設定'}に`);
+  if (d.start) out.push(`${/^\d{4}-\d\d-\d\d$/.test(d.start) ? md(d.start) : d.start}開始に`); else if ('start' in d) out.push('開始日をなしに');
   if ('title' in d) out.push(`題名を「${d.title}」に`);
   return out.join('、');
 }
@@ -655,12 +847,13 @@ function detail(id){
   openId = id;
   const cur = () => tasks.get(id);
   const f = (k,l,p={}) => h('label',{}, l, form[k] = h('input',{...p,onchange:e => { const v = e.target.value.trim(); if (k === 'title' && !v) { e.target.value = cur().title; return; } setTask(cur(), {[k]:v}); }}));
-  form = { steps:h('ol',{class:'steps'}), total:h('span',{class:'cnt'}), status:h('div',{class:'row'}), log:h('ul',{class:'log'}) };
+  form = { steps:h('ol',{class:'steps'}), total:h('span',{class:'cnt'}), status:h('div',{class:'row'}), size:h('div',{class:'row'}), log:h('ul',{class:'log'}) };
   const c = h('input',{'aria-label':'コメント',placeholder:'コメントを書く',class:'grow'});
   const title = f('title','題名');
   form.waitRow = f('waitFor','だれ・何を待っている？',{placeholder:'例：経理の承認'});
   dlg.replaceChildren(h('h2',{},'完了までの道のり ', form.total), form.steps, form.status, form.waitRow, title,
-    h('div',{class:'two'}, f('assignee','担当',{list:'pt-names'}), f('due','期限',{type:'date'})),
+    h('div',{class:'two'}, f('assignee','担当',{list:'pt-names'}), f('start','開始',{type:'date'}), f('due','期限',{type:'date'})),
+    form.size,
     h('form',{class:'row',onsubmit:e => { e.preventDefault(); const v = c.value.trim(); if (v) { c.value = ''; commit('comment', id, {text:v}); } }}, c, h('button',{},'残す')),
     h('h3',{},'これまでの動き'), form.log,
     h('div',{class:'row',style:'margin:16px 0 0'},
@@ -670,10 +863,13 @@ function detail(id){
 }
 function refreshDetail(){
   const t = tasks.get(openId); if (!t || !form) return;
-  for (const k of ['title','assignee','due','waitFor']) if (document.activeElement !== form[k]) form[k].value = t[k];
+  for (const k of ['title','assignee','start','due','waitFor']) if (document.activeElement !== form[k]) form[k].value = t[k];
   form.steps.replaceChildren(...t.steps.map(([l,by,ts]) => h('li',{class:l === 'できた' ? 'end' : l === 'キャッチ' ? 'got' : ''}, h('b',{}, l), h('span',{}, by), h('time',{}, hm(ts)))), uncaught(t) ? h('li',{class:'now'}, h('b',{},'キャッチ待ち'), h('span',{}, t.assignee)) : '');
   form.total.textContent = t.doneAt ? took(t) : '';
   form.waitRow.hidden = t.status !== 'wait';
+  const hz = document.activeElement?.dataset?.z;
+  form.size.replaceChildren(h('span',{class:'cnt'},'大きさ'), ...Object.entries(SIZE).map(([z,[l,n]]) => h('button',{'data-z':z,'aria-pressed':String(t.size===z),onclick:() => setTask(tasks.get(t.id), {size:t.size===z?'':z})}, `${l}（約${n}日）`)));
+  if (hz) form.size.querySelector(`[data-z=${hz}]`)?.focus();
   const had = form.status.contains(document.activeElement);
   form.status.replaceChildren(...COLS.map(([s,l]) => h('button',{'aria-pressed':String(t.status===s),onclick:() => { setTask(tasks.get(t.id), {status:s}); if (s === 'wait') form.waitFor.focus(); }}, l)));
   if (had) form.status.querySelector('[aria-pressed=true]').focus();
@@ -743,20 +939,20 @@ function renderTray(){
   tray.replaceChildren(h('p',{},'付箋タブの付箋（見本）。クリックするか、ボードの列にドラッグするとタスクになります。'),
     h('div',{class:'notes'}, NOTES.map(n => h('button',{class:'note',style:`background:${n.color}`,draggable:'true','data-k':'note'+n.id,disabled:usedNotes.has(n.id),
       onclick:() => addFromSticky(n), ondragend:endDrag,
-      ondragstart:e => { dragging = true; e.dataTransfer.setData('application/x-peta-sticky', JSON.stringify(n)); if (view !== 'board') setTimeout(() => { dragging = false; view = 'board'; main.replaceChildren(viewBoard()); dragging = true; dirty = true; }, 0); }
+      ondragstart:e => { dragging = true; drag = { days:daysOf(parse(n.text)) }; e.dataTransfer.setData('application/x-peta-sticky', JSON.stringify(n)); if (view !== 'board') setTimeout(() => { dragging = false; view = 'board'; main.replaceChildren(viewBoard()); dragging = true; dirty = true; }, 0); }
     }, n.text, h('small',{}, usedNotes.has(n.id) ? '✓ タスクになりました' : n.author)))));
 }
 function seed(){
   const Y = myName(), day = n => ymd(new Date(now()+n*DAY));
   const add = (id, ago, by, data, ...more) => { for (const [a,b,type,d] of [[ago,by,'create',data], ...more])
     put({ v:1, id:uid(), seq:maxSeq+1, ts:now()-a*DAY, by:b, type, task:id, data:d }); };
-  add('d1',4,'佐藤',{title:'見積書の最終確認',assignee:Y,due:day(0),status:'doing'},[1,Y,'comment',{text:'金額は確認済み。あとは送付先だけ'}]);
-  add('d2',13,Y,{title:'マニュアル3章の差し替え',assignee:Y,due:'',status:'todo'},[12,Y,'set',{status:'doing'}]);
-  add('d3',5,Y,{title:'備品の購入申請',assignee:Y,due:day(4),status:'todo'},[2,Y,'set',{status:'wait',waitFor:'経理の承認'}]);
-  add('d4',2,'鈴木',{title:'次回定例の議題を集める',assignee:Y,due:day(3),status:'todo'});
-  add('d5',6,'鈴木',{title:'アンケートの集計',assignee:'鈴木',due:day(-1),status:'doing'},[2,'鈴木','comment',{text:'回答がまだ2件そろわない'}]);
+  add('d1',4,'佐藤',{title:'見積書の最終確認',size:'s',assignee:Y,due:day(0),status:'doing'},[1,Y,'comment',{text:'金額は確認済み。あとは送付先だけ'}]);
+  add('d2',13,Y,{title:'マニュアル3章の差し替え',size:'m',assignee:Y,due:'',status:'todo'},[12,Y,'set',{status:'doing'}]);
+  add('d3',5,Y,{title:'備品の購入申請',size:'s',assignee:Y,due:day(4),status:'todo'},[2,Y,'set',{status:'wait',waitFor:'経理の承認'}]);
+  add('d4',2,'鈴木',{title:'次回定例の議題を集める',size:'s',assignee:Y,due:day(3),status:'todo'});
+  add('d5',6,'鈴木',{title:'アンケートの集計',size:'m',assignee:'鈴木',due:day(-1),status:'doing'},[2,'鈴木','comment',{text:'回答がまだ2件そろわない'}]);
   add('d6',15,'高橋',{title:'会議室予約ルールの見直し',assignee:'高橋',due:'',status:'todo'},[11,'高橋','set',{status:'wait',waitFor:'総務の返事'}]);
-  add('d7',3,'佐藤',{title:'研修の日程候補を出す',assignee:'佐藤',due:day(6),status:'todo'});
+  add('d7',3,'佐藤',{title:'研修の日程候補を出す',size:'l',assignee:'佐藤',due:day(6),status:'todo'});
   add('d8',8,'佐藤',{title:'共有フォルダの整理',assignee:'佐藤',due:'',status:'doing'},[1,'佐藤','set',{status:'done'}]);
   add('d9',7,Y,{title:'デモ会の感想をまとめる',assignee:Y,due:day(-2),status:'doing'},[2,Y,'set',{status:'done'}]);
 }
@@ -808,24 +1004,24 @@ async function screen(name, v){
   if (change && !tour.instant) { const s = h('div',{class:'scene'}, `${name}さんの画面`); ROOT.append(s); setTimeout(() => s.remove(), 1500); await wait(1500); }
 }
 function at(day, hour, min = 0){ const d = new Date(tour.monday); d.setDate(d.getDate()+day); d.setHours(hour, min, 0, 0); tour.clock = d.getTime(); render(); tick(); }
-const V = '説明会の会場をおさえる', A = '案内文のたたき台', M = '参加者名簿の更新', U = '受付の当番表', Q = 'よくある質問の更新';
+const V = '説明会の会場をおさえる', A = '案内文のたたき台', M = '参加者名簿の更新', U = '受付の当番表', Q = 'よくある質問の更新', B = '当日の進行台本';
 const SCENES = [
  ['10人の部署', async () => {
   await screen('高橋','board');
   await sayit('10人の部署です。共有フォルダを、それぞれのPCのペタタスクで開いています。');
-  await spot('.rail','顔ぶれの行で、だれが何件持っているかがわかります。');
+  await spot('.rail','上に並ぶのが顔ぶれ。いま受け取れる人ほど高く浮き、仕事が載ると下がります。');
  }],
  ['振る', async () => {
   await screen('高橋','board');
   cap('高橋さんが、1行書いて鈴木さんに振ります。');
   await point(quick);
-  const line = V+' @鈴木 金曜';
+  const line = V+' @鈴木 金曜 中';
   if (!tour.instant) for (let i = 1; i <= line.length; i++) { quick.value = line.slice(0,i); showHint(); await wait(75); }
   quick.value = line; await press('.add .primary');
   await wait(900);
   await spot(k(V),'付箋が鈴木さんへ飛び、かんばんには「キャッチ待ち」で並びます。');
   cap('議事録の3行を貼れば、3人にまとめて振れます。');
-  await point(quick); addLines([A+' @田中 水曜', M+' @伊藤', U+' @渡辺 木曜']); await wait(3200);
+  await point(quick); addLines([A+' @田中 水曜 小', M+' @伊藤 中', U+' @渡辺 木曜 小']); await wait(3200);
  }],
  ['届く', async () => {
   await screen('鈴木','today');
@@ -862,6 +1058,25 @@ const SCENES = [
   await screen('高橋','board'); tour.tray = true; render();
   cap('付箋アプリで出た話も、そのままタスクに。');
   await press('[data-k=noten2]'); await wait(2200); tour.tray = false; render();
+ }],
+ ['余力を見て振る', async () => {
+  await screen('高橋','board');
+  await spot(k(B),'担当が決まっていない、大きめの仕事。だれにお願いしましょう？');
+  cap('田中さんは予定が空いています。でも本人が「手いっぱい」と伝えました。'); if (!tour.instant) scrollTo(0,0);
+  await wait(1200); commit('mood','@田中',{level:'full'},'田中'); await point(faceOf('田中'));
+  await sayit('電話や急な相談は、予定に載りません。だから計算より、本人の申告を優先します。');
+  const t = find(B);
+  for (const [p,x] of [['佐藤','佐藤さんに重ねると、ここまで沈みます。すでに大きな仕事を抱えています。'],['小林','小林さんなら、載せてもまだ浮いていられそう。']]) { await point(faceOf(p)); if (!tour.instant) setPreview(p, daysOf(t)); await sayit(x); setPreview(null); }
+  await act('高橋', B, 'set', {assignee:'小林'}, 1600); if (!tour.instant) scrollTo(0,0); await act('小林', B, 'catch', {}, 1700);
+ }],
+ ['ガント', async () => {
+  await screen('高橋','gantt');
+  await spot('.gantt','ガントは人ごとに3週間。空いているマスが、そのまま受け取れる余地です。');
+  await spot(k(B),'点線は、期限から逆算した仮置き。開始日を書かなくても並びます。');
+  cap('山本さんの進行表は、高橋さんが自分で引き取ることに。'); await point(ROOT.querySelector(k('朝会の進行表')));
+  if (!tour.instant) { const to = faceOf('高橋').nextSibling.getBoundingClientRect(); cursor.style.transform = `translate(${to.left+to.width/3}px,${to.top+20}px)`; await wait(500); }
+  await act('高橋','朝会の進行表','set',{assignee:'高橋',start:addWd(ymd(new Date(tour.monday)),4)}, 1700);
+  await sayit('バーを動かすだけで、日程の変更と振り直しが済みます。');
  }],
  ['置き去りにしない', async () => {
   await screen('高橋','board'); at(1,9,30);
@@ -911,7 +1126,7 @@ function tick(){
     h('div',{class:'ctl'},
       tour.ended ? b('play','もう一度見る',() => play(0),{class:'go'}) : b('play', tour.paused ? '▶ 再生' : '❚❚ 一時停止', () => { tour.paused = !tour.paused; tick(); },{class:'go'}),
       SCENES.map(([l],i) => b('s'+i, l, () => play(i), {'aria-current':String(i===tour.i)})), h('span',{class:'grow'}),
-      b('speed', `速さ ${tour.speed}倍`, () => { tour.speed = {1:1.5,1.5:2,2:.75,.75:1}[tour.speed]; tick(); }), b('end', tour.ended ? '自分で触る' : 'デモを終わる', () => endTour(), {class:tour.ended?'go':''})));
+      b('speed', `速さ ${tour.speed}倍`, () => { tour.speed = {1:1.5,1.5:2,2:.75,.75:1}[tour.speed]; tick(); }), b('end', tour.ended ? '自分で触る' : '終わる', () => endTour(), {class:tour.ended?'go':''})));
   if (f) stage.querySelector(`[data-d="${f}"]`)?.focus();
 }
 async function play(from){
@@ -955,11 +1170,14 @@ function tourSeed(){
   const add = (id, ago, by, data, ...more) => { for (const [a,b,type,d] of [[ago,by,'create',data], ...more])
     put({ v:1, id:uid(), seq:maxSeq+1, ts:tour.clock-a*DAY+3600000, by:b, type, task:id, data:d }); };
   const day = n => ymd(new Date(tour.clock+n*DAY));
-  add('t1',4,'佐藤',{title:'月次データの確認',assignee:'佐藤',due:day(8),status:'doing'},[3,'佐藤','ping',{}]);
-  add('t2',5,'高橋',{title:Q,assignee:'中村',due:day(8),status:'todo'},[4,'中村','catch',{}],[3,'中村','set',{status:'doing'}]);
-  add('t3',4,'小林',{title:'備品の棚卸し',assignee:'小林',due:day(9),status:'todo'});
-  add('t4',6,'高橋',{title:'研修資料の印刷手配',assignee:'加藤',due:'',status:'todo'},[5,'加藤','catch',{}],[3,'加藤','set',{status:'wait',waitFor:'印刷所の見積'}]);
-  add('t5',3,'山本',{title:'朝会の進行表',assignee:'山本',due:day(10),status:'todo'});
+  add('t1',4,'佐藤',{title:'月次データの確認',size:'l',assignee:'佐藤',due:day(8),status:'doing'},[3,'佐藤','ping',{}]);
+  add('t2',5,'高橋',{title:Q,size:'m',assignee:'中村',due:day(8),status:'todo'},[4,'中村','catch',{}],[3,'中村','set',{status:'doing'}]);
+  add('t3',4,'小林',{title:'備品の棚卸し',size:'s',assignee:'小林',due:day(9),status:'todo'});
+  add('t4',6,'高橋',{title:'研修資料の印刷手配',size:'m',assignee:'加藤',due:'',status:'todo'},[5,'加藤','catch',{}],[3,'加藤','set',{status:'wait',waitFor:'印刷所の見積'}]);
+  add('t6',3,'佐藤',{title:'四半期レポート',assignee:'佐藤',due:day(11),start:day(7),status:'todo',size:'m'});
+  add('t7',2,'高橋',{title:B,assignee:'',due:day(9),status:'todo',size:'l'});
+  for (const p of DEPT) put({ v:1, id:uid(), seq:maxSeq+1, ts:tour.clock-DAY, by:p, type:'mood', task:'@'+p, data:{level:'normal'} });
+  add('t5',3,'山本',{title:'朝会の進行表',size:'s',assignee:'山本',due:day(10),status:'todo'});
 }
 addEventListener('keydown', e => {
   if (!tour || e.ctrlKey || e.metaKey || e.altKey) return;
