@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ワークスペース タスクタブ（サンプル）</title>
+<title>ペタタスク</title>
 <style>
 body{margin:0;background:#e6ecea}
 /* ワークスペースへ移植するときは #petatask の中だけを持っていけば、他のタブのCSSとぶつかりません */
@@ -77,23 +77,78 @@ body{margin:0;background:#e6ecea}
   .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:8px;padding:8px 14px;display:flex;gap:14px;align-items:center;z-index:9;max-width:92vw}
   .toast button{background:none;color:#ffe08a;border-color:#ffe08a}
   .dropmask{position:fixed;inset:0;background:#0c5f5ae0;color:#fff;display:grid;place-items:center;font-size:24px;font-weight:700;z-index:8;pointer-events:none}
+  .dot{display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;border-radius:10px;background:var(--late);color:#fff;font-size:12px;line-height:20px;text-align:center;font-weight:700}
+  .inbox{margin-bottom:12px}
+  .mail{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff1a6;border-radius:3px;padding:10px 14px;margin-bottom:8px;box-shadow:0 2px 6px #0003}
+  .mail p{margin:0;flex:1 1 260px;overflow-wrap:anywhere}
+  .catch{font-weight:700}
+  .rail{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .rail button{position:relative;display:flex;align-items:center;gap:6px;padding:4px 10px 4px 5px;border-radius:20px}
+  .rail button:first-child{padding-left:12px}
+  .rail [aria-pressed=true] .cnt{color:#fff}
+  .rail .dot{margin-left:0;background:#a85b00}
+  .face{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--ink)}
+  .card.flying{outline:2px dashed #a85b00;outline-offset:-2px}
+  .throw{display:flex;gap:10px;align-items:center;margin-top:6px;font-size:13px;font-weight:700;color:#8a4a00}
+  .got{color:var(--main);font-weight:700}
+  .clap{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-top:6px;font-size:13px;color:var(--sub)}
+  .clap button{padding:1px 9px;font-size:13px;color:var(--ink)}
+  .clap button:disabled{cursor:default;color:var(--sub);border-color:transparent;background:none;padding-left:0}
+  .wide{grid-column:1/-1}
+  .wide .sec{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 12px}
+  .wide .sec h2{grid-column:1/-1}
+  .steps{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px}
+  .steps li{position:relative;background:var(--main-soft);border-radius:6px;padding:6px 10px;font-size:13px;line-height:1.45}
+  .steps li:not(:last-child)::after{content:"→";position:absolute;right:-18px;top:18px;color:var(--sub)}
+  .steps b,.steps span,.steps time{display:block}
+  .steps time{color:var(--sub)}
+  .steps .got,.steps .end{background:var(--main);color:#fff;font-weight:400}
+  .steps .got time,.steps .end time{color:#fff}
+  .steps .now{background:none;outline:2px dashed #a85b00}
+  .fly{position:fixed;left:0;top:0;z-index:7;background:#fff1a6;padding:8px 12px;border-radius:2px;box-shadow:0 6px 14px #0004;font-size:14px;font-weight:600;pointer-events:none;white-space:nowrap}
+  .pop{position:fixed;z-index:7;background:var(--main);color:#fff;font-weight:700;border-radius:14px;padding:3px 12px;pointer-events:none;transform:translate(-50%,-110%);animation:pt-pop 1.5s both}
+  .file{font:13px Consolas,monospace;background:var(--main-soft);border-radius:4px;padding:2px 8px;margin:0 8px}
+  /* 自動再生デモ */
+  &.tour{padding-bottom:210px}
+  &.tour .toast{bottom:172px;z-index:6}
+  &.tour dialog{position:fixed;overflow:auto;inset:12px 0 170px;margin:auto;max-height:calc(100vh - 190px);height:fit-content;z-index:5;box-shadow:0 0 0 100vmax #10201e70,0 12px 40px #0005}
+  .shield{position:fixed;inset:0;z-index:10}
+  .stage{position:fixed;left:0;right:0;bottom:0;z-index:12;background:var(--ink);color:#fff;padding:12px 20px 14px}
+  .stage .cap{font-size:19px;font-weight:600;line-height:1.5;min-height:57px;margin:4px 0 8px;max-width:62em}
+  .stage .top{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:#c6d5d2}
+  .stage .top b{color:#ffe08a}
+  .stage .ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .stage button{background:#33443f;border-color:#5b6e69;color:#fff;padding:3px 10px;font-size:13px}
+  .stage button:hover{border-color:#ffe08a}
+  .stage button[aria-current=true]{background:#ffe08a;color:var(--ink);border-color:#ffe08a;font-weight:700}
+  .stage button.go{background:#fff;color:var(--ink);font-weight:700}
+  .cursor{position:fixed;left:0;top:0;z-index:11;pointer-events:none;width:26px;height:26px;transition:transform .65s cubic-bezier(.4,.1,.2,1);filter:drop-shadow(0 2px 3px #0006)}
+  .cursor.hit::after{content:"";position:absolute;left:-16px;top:-16px;width:34px;height:34px;border-radius:50%;border:3px solid #e58a00;animation:pt-hit .45s both}
+  .scene{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:#0c5f5ae6;color:#fff;font-size:30px;font-weight:700;pointer-events:none;animation:pt-scene 1.5s both}
+  .spot{outline:4px solid #e58a00!important;outline-offset:3px;border-radius:6px}
   @media(max-width:900px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.today{grid-template-columns:minmax(0,1fr)}}
   @media(max-width:560px){padding:12px 12px 72px;.board{grid-template-columns:minmax(0,1fr)}.col{min-height:0}.two{grid-template-columns:1fr}}
   @media(prefers-reduced-motion:no-preference){.card{transition:transform .15s,box-shadow .15s}}
 }
+@keyframes pt-pop{0%{opacity:0;scale:.5}15%{opacity:1;scale:1.15}25%,80%{opacity:1;scale:1}100%{opacity:0}}
+@keyframes pt-hit{from{opacity:1;scale:.3}to{opacity:0;scale:1.2}}
+@keyframes pt-scene{0%{opacity:0}15%,75%{opacity:1}100%{opacity:0}}
 </style>
 </head>
 <body>
 <div id="petatask"></div>
 <script>
 /* =====================================================================
-   ワークスペース タスクタブ（サンプル）
+   ペタタスク（ワークスペースのタスクタブ・サンプル）
    ・1操作＝1ファイル。共有フォルダの peta-tasks/events/年-月/ に追記するだけで、
      既存ファイルは書き換えない。表示は全イベントを順に重ねて作る。
    ・他のタブから使う入口：
        PetaTask.addFromSticky({id, text, author})  付箋をタスクにする（同じ付箋は二重登録しない）
        PetaTask.connect(directoryHandle)           許可済みのフォルダをそのまま渡す
        PetaTask.setUser("名前")
+       PetaTask.demo()                             自動再生デモ（URLの末尾に #demo でも始まる）
+     お知らせの件数が変わると、#petatask に "petatask:badge" イベント（detail.count）が飛ぶ。
+     タブの見出しに数字を出すときに使う。
    ===================================================================== */
 (() => {
 'use strict';
@@ -101,6 +156,8 @@ const ROOT = document.getElementById('petatask');
 const COLS = [['todo','これから'],['doing','やってる'],['wait','待ち'],['done','できた']];
 const LABEL = Object.fromEntries(COLS);
 const POLL_MS = 5000, DAY = 86400000;
+let tour = null;                 // 自動再生デモの状態（再生していなければ null）
+const now = () => tour ? tour.clock : Date.now();
 
 /* ---------- 小道具 ---------- */
 // 文字は必ず textContent 経由で入れる（共有フォルダの内容をHTMLとして解釈させない）
@@ -118,7 +175,7 @@ function h(tag, props, ...kids){
 }
 const pad = n => String(n).padStart(2,'0');
 const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
-const today = () => ymd(new Date());
+const today = () => ymd(new Date(now()));
 const md = s => { const [y,m,d] = s.split('-').map(Number); return `${m}/${d}(${'日月火水木金土'[new Date(y,m-1,d).getDay()]})`; };
 const hm = ts => { const d = new Date(ts); return `${d.getMonth()+1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
 const uid = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), b => b.toString(16).padStart(2,'0')).join('');
@@ -129,7 +186,7 @@ const store = {
 // 最後に動いた日の翌日から今日までの平日の数（祝日は考慮しない）
 function weekdaysSince(ts){
   const d = new Date(ts); d.setHours(0,0,0,0);
-  const end = new Date(); end.setHours(0,0,0,0);
+  const end = new Date(now()); end.setHours(0,0,0,0);
   let n = 0;
   while (d < end && n < 999) { d.setDate(d.getDate()+1); if (d.getDay()%6) n++; }
   return n;
@@ -149,7 +206,7 @@ const myName = () => me || 'あなた';
 /* ---------- イベント → タスク ---------- */
 const FIELDS = ['title','assignee','due','status','waitFor','archived'];
 const okEvent = e => e && e.v === 1 && typeof e.id === 'string' && typeof e.task === 'string' && Number.isFinite(e.seq) &&
-  Number.isFinite(e.ts) && typeof e.by === 'string' && ['create','set','comment','ping'].includes(e.type) && e.data && typeof e.data === 'object';
+  Number.isFinite(e.ts) && typeof e.by === 'string' && typeof e.type === 'string' && e.data && typeof e.data === 'object';
 function rebuild(){
   tasks = new Map();
   // seq は「それまでに見えていた最大値＋1」。PCの時計がずれていても操作の順が保てる
@@ -158,27 +215,41 @@ function rebuild(){
     let t = tasks.get(e.task);
     if (e.type === 'create') {
       if (t) continue;
-      t = { id:e.task, title:'', assignee:'', due:'', status:'todo', waitFor:'', archived:false, by:e.by, moved:0, log:[] };
+      t = { id:e.task, title:'', assignee:'', due:'', status:'todo', waitFor:'', archived:false, by:e.by, moved:0, log:[], steps:[], giver:'', gaveAt:0, caught:0, doneAt:0, thanks:[] };
       tasks.set(e.task, t);
     }
-    if (!t) continue;
+    if (!t || !['create','set','comment','ping','catch','thanks'].includes(e.type)) continue;   // 知らない種類は無視（新しい版との混在用）
+    if (e.type === 'thanks') { if (!t.thanks.includes(e.by)) t.thanks.push(e.by); t.log.push(e); continue; }
+    const before = { status:t.status, assignee:t.assignee };
     if (e.type === 'create' || e.type === 'set') for (const f of FIELDS) if (f in e.data)
       t[f] = f === 'archived' ? !!e.data[f] : String(e.data[f] ?? '');
     if (!LABEL[t.status]) t.status = 'todo';
     if (!/^\d{4}-\d\d-\d\d$/.test(t.due)) t.due = '';
-    t.moved = Math.max(t.moved, Math.min(e.ts, Date.now()));
+    // 人に振ったら、相手が「キャッチ！」を押すか、そのタスクを動かすまでキャッチ待ち
+    if (e.type === 'create' || t.assignee !== before.assignee) {
+      t.giver = e.by; t.gaveAt = e.ts; t.caught = !t.assignee || t.assignee === e.by ? e.ts : 0;
+      t.steps.push([t.assignee && t.assignee !== e.by ? (e.type === 'create' ? '振った' : '振り直した') : e.type === 'create' ? '追加' : '担当変更', t.assignee && t.assignee !== e.by ? `${e.by} → ${t.assignee}` : e.by, e.ts]);
+    } else if (!t.caught && e.by === t.assignee) { t.caught = e.ts; t.steps.push(['キャッチ', e.by, e.ts]); }
+    if (t.status !== before.status) {
+      t.doneAt = t.status === 'done' ? e.ts : 0;
+      t.steps.push([LABEL[t.status], e.by, e.ts]);
+    } else if (e.type === 'create' && t.status === 'done') t.doneAt = e.ts;
+    t.moved = Math.max(t.moved, Math.min(e.ts, now()));
     t.log.push(e);
   }
 }
 function put(e){ events.set(e.id, e); maxSeq = Math.max(maxSeq, e.seq); }
-function commit(type, task, data = {}){
-  const e = { v:1, id:uid(), seq:maxSeq+1, ts:Date.now(), by:myName(), type, task, data };
-  put(e);
+function commit(type, task, data = {}, by = myName()){
+  if (tour) tour.clock += 120000;
+  const e = { v:1, id:uid(), seq:maxSeq+1, ts:now(), by, type, task, data };
+  put(e); if (tour) tour.last = e;
   if (mode === 'shared') { pending.push(e); flush(); }
-  rebuild(); render();
+  rebuild(); render(); fx(e); if (tour) tick();
+  if (by !== myName()) arrive([e]);
 }
 const live = () => [...tasks.values()].filter(t => !t.archived);
 const isStale = t => (t.status === 'doing' || t.status === 'wait') && weekdaysSince(t.moved) >= staleDays;
+const uncaught = t => !!t.assignee && !t.caught && t.status !== 'done' && !t.archived;
 const isLate = t => t.status !== 'done' && t.due && t.due < today();
 const order = (a,b) => isStale(b)-isStale(a) || (a.due||'9').localeCompare(b.due||'9') || b.moved-a.moved;
 
@@ -223,7 +294,7 @@ function parse(line){
 function readDate(w){
   const m = /^(?:(今日|明日|明後日)|(\d{1,2})\/(\d{1,2})|([月火水木金土日])曜日?)(?:まで|中)?$/.exec(w);
   if (!m) return '';
-  const d = new Date(); d.setHours(0,0,0,0);
+  const d = new Date(now()); d.setHours(0,0,0,0);
   if (m[1]) d.setDate(d.getDate() + { 今日:0, 明日:1, 明後日:2 }[m[1]]);
   else if (m[4]) d.setDate(d.getDate() + ('日月火水木金土'.indexOf(m[4]) - d.getDay() + 7) % 7);
   else {
@@ -237,6 +308,7 @@ function readDate(w){
 
 /* ---------- 共有フォルダ ---------- */
 async function connect(handle){
+  if (tour) endTour(false);
   if (!me && !await askName()) return false;
   try {
     if (handle.requestPermission && await handle.queryPermission({mode:'readwrite'}) !== 'granted'
@@ -250,7 +322,7 @@ async function connect(handle){
     events = new Map(); pending = []; seen = new Set(); tries = new Map(); maxSeq = 0; polls = 0; who = ''; openId = null;
     dlg.open && dlg.close();
     rebuild(); idb('put', handle); savedHandle = handle;
-    await poll(); render();
+    unread = []; await poll(); render();
     return true;
   } catch (err) {
     savedHandle = handle; toast('フォルダを開けませんでした：' + err.message); renderConn(); return false;
@@ -258,7 +330,7 @@ async function connect(handle){
 }
 async function poll(){
   if (mode !== 'shared' || busy) return;
-  busy = true; const g = gen; let fresh = 0;
+  busy = true; const g = gen, first = polls === 0, fresh = [];
   try {
     // ふだんは直近2か月だけ、ときどき全部の月を見る（ファイル数が増えても重くしない）
     const full = polls++ % 60 === 0, months = [];
@@ -278,7 +350,7 @@ async function poll(){
           const e = JSON.parse(text);
           if (!okEvent(e)) throw new Error('形式が違います');
           seen.add(key);
-          if (!events.has(e.id)) { put(e); fresh++; }
+          if (!events.has(e.id)) { put(e); fresh.push(e); }
         } catch {
           const n = (tries.get(key)||0)+1; tries.set(key, n);
           if (n >= 5) { seen.add(key); conn.bad++; }    // 壊れたファイルは飛ばして件数だけ知らせる
@@ -290,7 +362,7 @@ async function poll(){
   } catch (err) { if (g === gen) conn.error = err.message || String(err); }
   finally { if (g === gen) busy = false; }
   if (g !== gen) return;
-  if (fresh) { rebuild(); render(); } else renderConn();
+  if (fresh.length) { rebuild(); render(); if (!first) fresh.slice(0,5).forEach(fx); arrive(fresh, first); } else renderConn();
   flush();
 }
 async function flush(){
@@ -334,6 +406,7 @@ async function pick(){
 }
 
 /* ---------- 画面の骨組み ---------- */
+const inbox = h('section',{class:'inbox','aria-label':'届いたタスク'}), bell = h('button',{'data-k':'bell',onclick:() => openBell()}), app = h('div',{class:'app'});
 const connBox = h('div',{class:'conn'}), main = h('main'), tray = h('section',{class:'tray'}), tabs = h('div',{class:'bar'});
 const quick = h('input',{'aria-label':'タスクを追加',placeholder:'例：見積書を送る @鈴木 12/28',autocomplete:'off'});
 const hint = h('div',{class:'hint','aria-live':'polite'});
@@ -343,10 +416,12 @@ const mask = h('div',{class:'dropmask',hidden:true},'ここにフォルダを落
 const toastBox = h('div',{class:'toast',hidden:true,role:'status'});
 const dlg = h('dialog',{onclose:() => { openId = null; }});
 const names = h('datalist',{id:'pt-names'});
-ROOT.append(
-  h('header',{class:'bar'}, h('h1',{},'タスク'), h('span',{class:'grow'}), nameBtn, setBtn), connBox,
+app.append(
+  h('header',{class:'bar'}, h('h1',{},'ペタタスク'), h('span',{class:'grow'}), bell, nameBtn, setBtn), connBox,
   h('div',{class:'add'}, h('form',{onsubmit:e => { e.preventDefault(); addLine(); }}, quick, h('button',{class:'primary'},'追加')), hint),
-  tray, tabs, main, dlg, names, mask, toastBox);
+  tray, inbox, tabs, main);
+ROOT.append(app, dlg, names, mask, toastBox);
+const openDlg = () => { if (!dlg.open) tour ? dlg.show() : dlg.showModal(); };   // デモ中は操作バーを使えるように modal にしない
 
 function showHint(){
   const v = quick.value.trim();
@@ -365,10 +440,12 @@ quick.addEventListener('input', showHint);
 quick.addEventListener('paste', e => {
   const lines = e.clipboardData.getData('text').split(/\r?\n/).map(s => s.replace(/^[\s\u3000]*(?:[-*・●○■□]|\d+[.)．）])?[\s\u3000]*/,'')).filter(Boolean);
   if (lines.length < 2) return;
-  e.preventDefault();
+  e.preventDefault(); addLines(lines);
+});
+function addLines(lines){
   const ids = lines.map(parse).filter(p => p.title).map(p => addTask(p));
   toast(`${ids.length}件追加しました`, () => ids.forEach(id => commit('set', id, { archived:true })));
-});
+}
 let toastTimer;
 function toast(msg, undo){
   clearTimeout(toastTimer);
@@ -383,9 +460,10 @@ function renderConn(){
   nameBtn.textContent = '名前：' + myName();
   connBox.classList.toggle('err', !!conn.error);
   const re = savedHandle && mode === 'demo' && h('button',{class:'primary',onclick:() => connect(savedHandle)}, '前回のフォルダを開く');
+  if (tour) return connBox.replaceChildren(h('p',{}, h('b',{},'共有フォルダ（デモ）　'), `ファイル ${events.size}件`, tour.last && h('span',{class:'file'}, `＋ ${tour.last.ts}_${tour.last.id.slice(0,6)}….json`), tour.last && `${tour.last.by}の操作`));
   if (mode === 'demo') connBox.replaceChildren(
     h('p',{}, h('b',{},'お試し中。'),'自由に触ってください（保存されません）。共有フォルダをこの画面にドラッグすると、みんなで使えます。'),
-    re || '', h('button',{onclick:pick},'フォルダを選ぶ'));
+    h('button',{class:re?'':'primary',onclick:() => startTour()},'▶ デモを見る（約2分）'), re || '', h('button',{onclick:pick},'フォルダを選ぶ'));
   else connBox.replaceChildren(h('p',{role:'status'}, conn.error
       ? `共有フォルダに届きません。自動でやり直しています。${pending.length ? `未保存 ${pending.length}件。このタブを閉じないでください。` : ''}（${conn.error}）`
       : `「${conn.name}」につながっています。${pending.length ? `保存中 ${pending.length}件` : '保存済み'}${conn.bad ? `　読めないファイル ${conn.bad}件` : ''}`),
@@ -394,28 +472,31 @@ function renderConn(){
 function render(){
   if (dragging) { dirty = true; return; }
   const key = document.activeElement?.dataset?.k;
-  renderConn(); renderTray(); renderTabs();
+  const old = new Map([...main.querySelectorAll('.board .card')].map(c => [c.dataset.k, c.getBoundingClientRect()]));
+  renderConn(); renderTray(); renderInbox(); renderTabs(); renderBell();
   names.replaceChildren(...people().map(n => h('option',{value:n})));
   main.replaceChildren(view === 'today' ? viewToday() : view === 'board' ? viewBoard() : viewLog());
   if (key) ROOT.querySelector(`[data-k="${CSS.escape(key)}"]`)?.focus({preventScroll:true});
   if (openId) refreshDetail();
+  // 列を移ったカードを、元の場所からすべらせる
+  if (old.size && !calm()) for (const c of main.querySelectorAll('.board .card')) {
+    const a = old.get(c.dataset.k), b = c.getBoundingClientRect();
+    if (a && Math.abs(a.left-b.left) > 40) { c.style.zIndex = 2; c.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px)`},{transform:'none'}], {duration:550,easing:'cubic-bezier(.3,.8,.3,1)'}); }
+  }
 }
-const people = () => [...new Set([myName(), ...live().map(t => t.assignee)])].filter(Boolean).sort((a,b) => (b===myName())-(a===myName()) || a.localeCompare(b,'ja'));
+const people = () => tour ? DEPT : [...new Set([myName(), ...live().map(t => t.assignee)])].filter(Boolean).sort((a,b) => (b===myName())-(a===myName()) || a.localeCompare(b,'ja'));
 function renderTabs(){
   const n = live().filter(isStale).length;
   const tab = (v,l) => h('button',{'aria-pressed':String(view===v),'data-k':'v'+v,onclick:() => { view = v; onlyStale = false; render(); }}, l);
-  const sel = h('select',{'aria-label':'担当で絞り込み','data-k':'who',onchange:e => { who = e.target.value; render(); }},
-    h('option',{value:''},'全員'), people().map(p => h('option',{value:p}, p)));
   if (who && !people().includes(who)) who = '';
-  sel.value = who;
   tabs.replaceChildren(tab('today','今日のわたし'), tab('board','ボード'), tab('log','最近の動き'),
     n ? h('button',{class:'alert','data-k':'stale','aria-pressed':String(onlyStale),onclick:() => { onlyStale = !onlyStale; if (onlyStale) { view = 'board'; who = ''; } render(); }}, `はがれかけ ${n}件`) : '',
-    h('span',{class:'grow'}), view === 'today' ? '' : sel,
+    h('span',{class:'grow'}),
     h('button',{'data-k':'rep',onclick:report}, '1週間の報告文をコピー'));
 }
 function card(t, showWho = true){
   const st = isStale(t), done = t.status === 'done';
-  const el = h('div',{class:`card${st?' stale':''}${done?' done':''}`,draggable:'true',tabindex:'0',role:'button','data-k':t.id,
+  const el = h('div',{class:`card${st?' stale':''}${done?' done':''}${uncaught(t)?' flying':''}`,draggable:'true',tabindex:'0',role:'button','data-k':t.id,
     onclick:() => detail(t.id),
     onkeydown:e => { if (e.target === el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); detail(t.id); } },
     ondragstart:e => { dragging = true; e.dataTransfer.setData('application/x-peta-task', t.id); e.dataTransfer.effectAllowed = 'move'; },
@@ -424,29 +505,107 @@ function card(t, showWho = true){
     h('button',{class:'ok',title:done?'やってるに戻す':'できた！','aria-label':done?`「${t.title}」をやってるに戻す`:`「${t.title}」をできたにする`,
       onclick:e => { e.stopPropagation(); move(t, done?'doing':'done'); }}, '✓'),
     h('div',{class:'meta'},
-      showWho && h('span',{}, t.assignee || '担当なし'),
+      t.giver && t.giver !== t.assignee && t.assignee ? h('span',{}, `${t.giver} → ${t.assignee}`, t.caught ? h('span',{class:'got'},' ✓キャッチ') : '') : showWho && h('span',{}, t.assignee || '担当なし'),
       t.due && h('span',{class:isLate(t)?'late':''}, `${md(t.due)}まで${isLate(t)?'（期限切れ）':t.due===today()&&!done?'（今日）':''}`),
-      t.status === 'wait' && h('span',{}, `${t.waitFor || '相手未記入'} 待ち`)),
+      t.status === 'wait' && h('span',{}, `${t.waitFor || '相手未記入'} 待ち`),
+      done && t.doneAt && h('span',{}, took(t))),
+    uncaught(t) && h('div',{class:'throw'}, weekdaysSince(t.gaveAt) ? `キャッチ待ち 平日${weekdaysSince(t.gaveAt)}日` : 'キャッチ待ち', t.assignee === myName() && catchBtn(t)),
+    done && h('div',{class:'clap'}, h('button',{'data-k':'clap'+t.id,disabled:t.thanks.includes(myName()) || t.assignee === myName(),onclick:e => { e.stopPropagation(); commit('thanks', t.id); }}, '👏 ありがとう'), t.thanks.length ? h('span',{}, t.thanks.join('、')) : ''),
     st && h('div',{class:'st'}, `平日${weekdaysSince(t.moved)}日 動きなし`,
       h('button',{onclick:e => { e.stopPropagation(); commit('ping', t.id); toast('「動いてるよ」を残しました'); }}, '動いてるよ')));
   return el;
+}
+const took = t => { const a = new Date(t.log[0].ts).setHours(0,0,0,0), b = new Date(t.doneAt).setHours(0,0,0,0), n = Math.round((b-a)/DAY); return n > 0 ? `${n}日で完了` : 'その日に完了'; };
+const catchBtn = t => h('button',{class:'primary catch','data-k':'catch'+t.id,onclick:e => { e.stopPropagation(); commit('catch', t.id); toast(`キャッチしました。${t.giver}さんにも見えます`); }}, 'キャッチ！');
+function renderInbox(){
+  const l = live().filter(t => t.assignee === myName() && uncaught(t));
+  inbox.hidden = !l.length;
+  inbox.replaceChildren(...l.slice(0,3).map(t => h('div',{class:'mail'},
+    h('p',{}, h('b',{}, `${t.giver}さんから届きました`), h('br'), t.title, t.due && `（${md(t.due)}まで）`), catchBtn(t), h('button',{onclick:() => detail(t.id)}, '中を見る'))),
+    l.length > 3 ? h('p',{class:'empty'}, `ほか${l.length-3}件。「次の候補」にもあります。`) : '');
+}
+// 顔ぶれ：だれが何件持っているか。押すとその人で絞り込む
+function rail(){
+  const all = live().filter(t => t.status !== 'done');
+  return h('div',{class:'rail',role:'group','aria-label':'担当で絞り込み'},
+    h('button',{'aria-pressed':String(!who),'data-k':'p',onclick:() => { who = ''; render(); }}, '全員'),
+    people().map(p => { const a = all.filter(t => t.assignee === p), u = a.filter(uncaught).length;
+      return h('button',{'aria-pressed':String(who===p),'data-k':'p:'+p,title:`${p}：${a.length}件${u?`（キャッチ待ち ${u}件）`:''}`,onclick:() => { who = who === p ? '' : p; render(); }},
+        h('span',{class:'face',style:`background:${hue(p)}`}, p.slice(0,1)), p, h('span',{class:'cnt'}, `${a.length}件`), u ? h('span',{class:'dot'}, u) : ''); }));
+}
+const hue = p => `hsl(${[...p].reduce((a,c) => (a*31+c.codePointAt(0))%360, 7)} 45% 84%)`;
+
+/* ---------- お知らせと動き ---------- */
+let unread = [], notices = [];
+const readKey = () => 'read.'+conn.name+'.'+myName();
+// 自分への依頼は「届いたタスク」に出るので、お知らせには重ねない
+const mineToo = (e,t) => t && e.by !== myName() && e.data.assignee !== myName() && [t.giver, t.by, t.assignee].includes(myName());
+function arrive(list, first = false){
+  if (first) {
+    const last = Number(store.get(readKey()));
+    if (!last) store.set(readKey(), now());
+    list = last ? list.filter(e => e.ts > last) : [];
+  }
+  const hit = list.filter(e => mineToo(e, tasks.get(e.task))).sort((a,b) => a.seq-b.seq);
+  if (!hit.length) return;
+  unread.push(...hit); notices = [...hit.slice().reverse(), ...notices].slice(0,50);
+  renderBell();
+  const e = hit.at(-1), t = tasks.get(e.task);
+  if (!first) toast(`${e.by}さん：「${short(t.title)}」${say(e,t)}${hit.length > 1 ? `　ほか${hit.length-1}件` : ''}`);
+}
+let badge = -1; const baseTitle = document.title;
+function renderBell(){
+  bell.replaceChildren('お知らせ', unread.length ? h('span',{class:'dot'}, unread.length) : '');
+  const n = unread.length + live().filter(t => t.assignee === myName() && uncaught(t)).length;
+  if (n === badge) return;
+  badge = n; document.title = (n ? `(${n}) ` : '') + baseTitle;
+  ROOT.dispatchEvent(new CustomEvent('petatask:badge', {detail:{count:n}}));
+}
+function openBell(){
+  openId = null; unread = []; if (mode === 'shared') store.set(readKey(), now());
+  const list = notices.filter(e => tasks.has(e.task));
+  dlg.replaceChildren(h('h2',{},'お知らせ'), list.length ? h('ul',{class:'log'}, list.map(e => h('li',{}, h('time',{}, hm(e.ts)), h('span',{}, `${e.by}：${say(e,tasks.get(e.task))}　`, h('b',{}, tasks.get(e.task).title)))))
+    : h('p',{class:'empty'},'自分が振ったタスクや担当するタスクに動きがあると、ここに届きます。'), h('div',{class:'row',style:'margin:14px 0 0;justify-content:flex-end'}, h('button',{class:'primary',onclick:() => dlg.close()},'閉じる')));
+  renderBell(); openDlg();
+}
+const calm = () => (tour && tour.instant) || document.hidden || matchMedia('(prefers-reduced-motion:reduce)').matches;
+const faceOf = p => main.querySelector(`[data-k="${CSS.escape('p:'+p)}"]`);
+// 振ったら付箋が相手へ飛び、キャッチしたら相手の上に出る
+function fx(e){
+  if (tour && tour.instant) return;
+  const t = tasks.get(e.task); if (!t) return;
+  if ((e.type === 'create' || e.type === 'set') && e.data.assignee && e.data.assignee !== e.by) {
+    const to = faceOf(e.data.assignee), from = e.by === myName() && e.type === 'create' ? quick : faceOf(e.by);
+    if (!to || !from || calm()) return;
+    const a = from.getBoundingClientRect(), b = to.getBoundingClientRect(), n = h('div',{class:'fly'}, short(t.title));
+    ROOT.append(n);
+    const x1 = a.left+Math.min(a.width/2,200), y1 = a.top, x2 = b.left+b.width/2-60, y2 = b.top;
+    n.animate([{transform:`translate(${x1}px,${y1}px) rotate(-4deg)`,opacity:1},{transform:`translate(${(x1+x2)/2}px,${Math.max(8,Math.min(y1,y2)-70)}px) rotate(7deg)`,opacity:1,offset:.5},{transform:`translate(${x2}px,${y2}px) rotate(0) scale(.5)`,opacity:.3}], {duration:tour?1100:800,easing:'ease-in-out',fill:'forwards'}).finished.finally(() => n.remove());
+  }
+  if (e.type === 'catch') {
+    const f = faceOf(e.by); if (!f) return;
+    const b = f.getBoundingClientRect(), n = h('div',{class:'pop',style:`left:${b.left+b.width/2}px;top:${b.top}px`}, 'キャッチ！');
+    ROOT.append(n); setTimeout(() => n.remove(), 1500);
+  }
 }
 function endDrag(){ dragging = false; ROOT.querySelectorAll('.over').forEach(x => x.classList.remove('over')); if (dirty) { dirty = false; render(); } }
 const section = (title, list, empty, showWho) => h('section',{class:'sec'}, h('h2',{}, title, h('span',{class:'cnt'}, list.length)),
   list.length ? list.map(t => card(t, showWho)) : h('p',{class:'empty'}, empty));
 function viewToday(){
   const mine = live().filter(t => t.assignee === myName() && t.status !== 'done').sort(order), td = today();
-  const now = mine.filter(t => t.status !== 'wait' && (t.status === 'doing' || (t.due && t.due <= td)));
-  const wait = mine.filter(t => t.status === 'wait'), next = mine.filter(t => !now.includes(t) && !wait.includes(t));
+  const doing = mine.filter(t => t.status !== 'wait' && (t.status === 'doing' || (t.due && t.due <= td)));
+  const wait = mine.filter(t => t.status === 'wait'), next = mine.filter(t => !doing.includes(t) && !wait.includes(t));
+  const gave = live().filter(t => t.giver === myName() && t.assignee && t.assignee !== myName() && t.status !== 'done').sort((a,b) => uncaught(b)-uncaught(a) || order(a,b));
   return h('div',{class:'today'},
-    h('div',{}, section('今日やること', now, '今日やることはありません。「次の候補」から選べます。', false)),
-    h('div',{}, section('返事待ち', wait, '待っているものはありません。', false), section('次の候補', next, '候補はありません。', false)));
+    h('div',{}, section('今日やること', doing, '今日やることはありません。「次の候補」から選べます。', false)),
+    h('div',{}, section('返事待ち', wait, '待っているものはありません。', false), section('次の候補', next, '候補はありません。', false)),
+    gave.length ? h('div',{class:'wide'}, section('わたしが振ったタスク', gave, '')) : '');
 }
 function viewBoard(){
   const list = live().filter(t => (!who || t.assignee === who) && (!onlyStale || isStale(t)));
-  return h('div',{class:'board'}, COLS.map(([s,l]) => {
-    let ts = list.filter(t => t.status === s).sort(s === 'done' ? (a,b) => b.moved-a.moved : order), more = 0;
-    if (s === 'done' && !allDone) { const r = ts.filter(t => Date.now()-t.moved < 7*DAY); more = ts.length-r.length; ts = r; }
+  return h('div',{}, rail(), h('div',{class:'board'}, COLS.map(([s,l]) => {
+    let ts = list.filter(t => t.status === s).sort(s === 'done' ? (a,b) => b.doneAt-a.doneAt : order), more = 0;
+    if (s === 'done' && !allDone) { const r = ts.filter(t => now()-t.doneAt < 7*DAY); more = ts.length-r.length; ts = r; }
     const col = h('section',{class:'col','data-s':s,
       ondragover:e => { if (accepts(e)) { e.preventDefault(); col.classList.add('over'); } },
       ondragleave:e => { if (!col.contains(e.relatedTarget)) col.classList.remove('over'); },
@@ -455,7 +614,7 @@ function viewBoard(){
       !ts.length && h('p',{class:'empty'}, 'なし'),
       s === 'done' && (more || allDone) && h('button',{'data-k':'more',onclick:() => { allDone = !allDone; render(); }}, allDone ? '最近7日だけにする' : `7日より前の${more}件も見る`));
     return col;
-  }));
+  })));
 }
 const accepts = e => ['application/x-peta-task','application/x-peta-sticky','text/plain'].some(t => e.dataTransfer.types.includes(t)) && !e.dataTransfer.types.includes('Files');
 function dropOn(e, status, col){
@@ -468,7 +627,9 @@ function dropOn(e, status, col){
 }
 function say(e, t){
   const d = e.data;
-  if (e.type === 'create') return `追加${d.source ? `：${d.source}から` : ''}`;
+  if (e.type === 'create') return `${d.assignee && d.assignee !== e.by ? `${d.assignee}さんに振った` : '追加'}${d.source ? `：${d.source}から` : ''}`;
+  if (e.type === 'catch') return 'キャッチ！';
+  if (e.type === 'thanks') return '👏 ありがとう';
   if (e.type === 'comment') return `コメント「${d.text}」`;
   if (e.type === 'ping') return '「動いてるよ」';
   const out = [];
@@ -484,7 +645,7 @@ function viewLog(){
   const all = [];
   for (const t of tasks.values()) if (!who || t.assignee === who) for (const e of t.log) all.push([e,t]);
   all.sort((a,b) => b[0].ts-a[0].ts || b[0].seq-a[0].seq);
-  return all.length ? h('ul',{class:'log'}, all.slice(0,100).map(([e,t]) => h('li',{}, h('time',{}, hm(e.ts)), h('span',{}, h('b',{}, t.title), `　${e.by}：${say(e,t)}`)))) : h('p',{class:'empty'},'まだ動きはありません。');
+  return h('div',{}, rail(), all.length ? h('ul',{class:'log'}, all.slice(0,100).map(([e,t]) => h('li',{}, h('time',{}, hm(e.ts)), h('span',{}, h('b',{}, t.title), `　${e.by}：${say(e,t)}`)))) : h('p',{class:'empty'},'まだ動きはありません。'));
 }
 
 /* ---------- 詳細 ---------- */
@@ -494,22 +655,24 @@ function detail(id){
   openId = id;
   const cur = () => tasks.get(id);
   const f = (k,l,p={}) => h('label',{}, l, form[k] = h('input',{...p,onchange:e => { const v = e.target.value.trim(); if (k === 'title' && !v) { e.target.value = cur().title; return; } setTask(cur(), {[k]:v}); }}));
-  form = { status:h('div',{class:'row'}), log:h('ul',{class:'log'}) };
+  form = { steps:h('ol',{class:'steps'}), total:h('span',{class:'cnt'}), status:h('div',{class:'row'}), log:h('ul',{class:'log'}) };
   const c = h('input',{'aria-label':'コメント',placeholder:'コメントを書く',class:'grow'});
   const title = f('title','題名');
   form.waitRow = f('waitFor','だれ・何を待っている？',{placeholder:'例：経理の承認'});
-  dlg.replaceChildren(h('h2',{},'タスク'), form.status, form.waitRow, title,
+  dlg.replaceChildren(h('h2',{},'完了までの道のり ', form.total), form.steps, form.status, form.waitRow, title,
     h('div',{class:'two'}, f('assignee','担当',{list:'pt-names'}), f('due','期限',{type:'date'})),
     h('form',{class:'row',onsubmit:e => { e.preventDefault(); const v = c.value.trim(); if (v) { c.value = ''; commit('comment', id, {text:v}); } }}, c, h('button',{},'残す')),
     h('h3',{},'これまでの動き'), form.log,
     h('div',{class:'row',style:'margin:16px 0 0'},
       h('button',{onclick:() => { dlg.close(); setTask(cur(), {archived:true}, `「${short(cur().title)}」を削除しました`); }},'削除'),
       h('span',{class:'grow'}), h('button',{class:'primary',onclick:() => dlg.close()},'閉じる')));
-  refreshDetail(); dlg.showModal();
+  refreshDetail(); openDlg();
 }
 function refreshDetail(){
   const t = tasks.get(openId); if (!t || !form) return;
   for (const k of ['title','assignee','due','waitFor']) if (document.activeElement !== form[k]) form[k].value = t[k];
+  form.steps.replaceChildren(...t.steps.map(([l,by,ts]) => h('li',{class:l === 'できた' ? 'end' : l === 'キャッチ' ? 'got' : ''}, h('b',{}, l), h('span',{}, by), h('time',{}, hm(ts)))), uncaught(t) ? h('li',{class:'now'}, h('b',{},'キャッチ待ち'), h('span',{}, t.assignee)) : '');
+  form.total.textContent = t.doneAt ? took(t) : '';
   form.waitRow.hidden = t.status !== 'wait';
   const had = form.status.contains(document.activeElement);
   form.status.replaceChildren(...COLS.map(([s,l]) => h('button',{'aria-pressed':String(t.status===s),onclick:() => { setTask(tasks.get(t.id), {status:s}); if (s === 'wait') form.waitFor.focus(); }}, l)));
@@ -529,30 +692,32 @@ function askName(){
         dlg.close(); render();
       }}, h('label',{}, '担当や履歴に出る名前です。「@名前」と同じ書き方にしてください。', i), h('button',{class:'primary'},'決定')));
     dlg.addEventListener('close', () => res(ok), {once:true});
-    if (!dlg.open) dlg.showModal(); i.focus();
+    openDlg(); i.focus();
   });
 }
 function settings(){
   openId = null;
   const n = h('input',{type:'number',min:1,max:60,value:staleDays});
   dlg.replaceChildren(h('h2',{},'設定'), h('form',{onsubmit:e => { e.preventDefault(); staleDays = Math.min(60, Math.max(1, Math.round(+n.value) || 5)); store.set('staleDays', staleDays); dlg.close(); render(); }},
-    h('label',{},'平日で何日動きがなければ「はがれかけ」にする？（このPCだけの設定）', n), h('button',{class:'primary'},'決定')));
-  dlg.showModal();
+    h('label',{},'平日で何日動きがなければ「はがれかけ」にする？（このPCだけの設定）', n), h('div',{class:'row',style:'margin:0'}, h('button',{class:'primary'},'決定'), h('span',{class:'grow'}), h('button',{type:'button',onclick:() => startTour()},'▶ デモを見る'))));
+  openDlg();
 }
 async function report(){
-  const p = view === 'today' ? myName() : who, since = Date.now()-7*DAY;
+  const p = view === 'today' ? myName() : who, since = now()-7*DAY;
   const ts = live().filter(t => !p || t.assignee === p);
   const line = t => `・${t.title}${p ? '' : `（${t.assignee || '担当なし'}）`}${t.status === 'wait' ? `：${t.waitFor || '相手未記入'} 待ち` : ''}${t.status !== 'done' && t.due ? `　${md(t.due)}まで` : ''}${isLate(t) ? '【期限切れ】' : ''}`;
   const part = (l, a) => a.length ? `■${l}\n${a.map(line).join('\n')}\n` : '';
   const txt = `${p || 'チーム'}の1週間（${md(ymd(new Date(since)))}〜${md(today())}）\n\n` + [
-    part('できた', ts.filter(t => t.status === 'done' && t.moved >= since)), part('やってる', ts.filter(t => t.status === 'doing').sort(order)),
+    part('できた', ts.filter(t => t.status === 'done' && t.doneAt >= since)), part('やってる', ts.filter(t => t.status === 'doing').sort(order)),
     part('待ち', ts.filter(t => t.status === 'wait').sort(order)), part('これから', ts.filter(t => t.status === 'todo').sort(order))].filter(Boolean).join('\n');
+  if (tour) return showText(txt, 'ボタン1つで、この文がコピーされます。');
   try { await navigator.clipboard.writeText(txt); toast(`${p || 'チーム全員'}の報告文をコピーしました`); }
-  catch {
-    openId = null; const a = h('textarea',{rows:14},''); a.value = txt;
-    dlg.replaceChildren(h('h2',{},'報告文'), h('label',{},'自動でコピーできなかったので、ここからコピーしてください。', a), h('button',{class:'primary',onclick:() => dlg.close()},'閉じる'));
-    dlg.showModal(); a.select();
-  }
+  catch { showText(txt, '自動でコピーできなかったので、ここからコピーしてください。'); }
+}
+function showText(txt, note){
+  openId = null; const a = h('textarea',{rows:14}); a.value = txt;
+  dlg.replaceChildren(h('h2',{},'報告文'), h('label',{}, note, a), h('button',{class:'primary',onclick:() => dlg.close()},'閉じる'));
+  openDlg(); if (!tour) a.select(); else { a.blur(); a.setSelectionRange(0,0); a.scrollTop = 0; }
 }
 
 /* ---------- フォルダのドラッグ ---------- */
@@ -573,7 +738,7 @@ const NOTES = [
   { id:'n2', text:'朝会の資料、共有場所を1つに @鈴木', author:'高橋', color:'#c9ecd2' },
   { id:'n3', text:'新人さん用の手順書を見直す 金曜', author:'鈴木', color:'#f9d3dc' }];
 function renderTray(){
-  tray.hidden = mode !== 'demo';
+  tray.hidden = tour ? !tour.tray : mode !== 'demo';
   if (tray.hidden) return;
   tray.replaceChildren(h('p',{},'付箋タブの付箋（見本）。クリックするか、ボードの列にドラッグするとタスクになります。'),
     h('div',{class:'notes'}, NOTES.map(n => h('button',{class:'note',style:`background:${n.color}`,draggable:'true','data-k':'note'+n.id,disabled:usedNotes.has(n.id),
@@ -582,9 +747,9 @@ function renderTray(){
     }, n.text, h('small',{}, usedNotes.has(n.id) ? '✓ タスクになりました' : n.author)))));
 }
 function seed(){
-  const Y = myName(), day = n => ymd(new Date(Date.now()+n*DAY));
+  const Y = myName(), day = n => ymd(new Date(now()+n*DAY));
   const add = (id, ago, by, data, ...more) => { for (const [a,b,type,d] of [[ago,by,'create',data], ...more])
-    put({ v:1, id:uid(), seq:maxSeq+1, ts:Date.now()-a*DAY, by:b, type, task:id, data:d }); };
+    put({ v:1, id:uid(), seq:maxSeq+1, ts:now()-a*DAY, by:b, type, task:id, data:d }); };
   add('d1',4,'佐藤',{title:'見積書の最終確認',assignee:Y,due:day(0),status:'doing'},[1,Y,'comment',{text:'金額は確認済み。あとは送付先だけ'}]);
   add('d2',13,Y,{title:'マニュアル3章の差し替え',assignee:Y,due:'',status:'todo'},[12,Y,'set',{status:'doing'}]);
   add('d3',5,Y,{title:'備品の購入申請',assignee:Y,due:day(4),status:'todo'},[2,Y,'set',{status:'wait',waitFor:'経理の承認'}]);
@@ -596,9 +761,218 @@ function seed(){
   add('d9',7,Y,{title:'デモ会の感想をまとめる',assignee:Y,due:day(-2),status:'doing'},[2,Y,'set',{status:'done'}]);
 }
 
-window.PetaTask = { connect, addFromSticky, setUser(n){ me = String(n); store.set('name', me); render(); } };
+/* ---------- 自動再生デモ ----------
+   本物の画面と本物のイベント処理をそのまま動かす。共有フォルダには一切書き込まない。
+   台本は SCENES。say=字幕、act=だれかの操作、screen=だれの画面か、で書き足せる。 */
+const DEPT = ['高橋','佐藤','鈴木','田中','伊藤','渡辺','山本','中村','小林','加藤'];
+let run = 0;
+class Stop extends Error {}
+const alive = r => { if (r !== run || !tour) throw new Stop(); };
+async function wait(ms){
+  const r = run; alive(r);
+  if (tour.instant) return;
+  for (let left = ms; left > 0; ) { const a = performance.now(); await new Promise(f => setTimeout(f, Math.min(60, left))); alive(r); if (!tour.paused) left -= Math.min(200, performance.now()-a)*tour.speed; }
+}
+const cap = text => { if (!tour.instant) stage.cap.textContent = text; };
+async function sayit(text){ cap(text); await wait(1100 + text.length*85); }
+function show(el){
+  if (!el || tour.instant) return;
+  const b = el.getBoundingClientRect(), bottom = innerHeight-190;
+  if (b.top < 10 || b.bottom > bottom) scrollBy({ top:b.top - Math.max(20, (bottom-b.height)/2), behavior:'instant' });
+}
+async function point(el){
+  if (!el || tour.instant) return;
+  show(el); const b = el.getBoundingClientRect();
+  cursor.style.transform = `translate(${b.left+Math.min(b.width/2,160)}px,${b.top+b.height/2}px)`;
+  await wait(800);
+}
+async function press(sel){
+  const get = () => typeof sel === 'string' ? ROOT.querySelector(sel) : sel;
+  await point(get());
+  if (!tour.instant) { cursor.classList.remove('hit'); void cursor.offsetWidth; cursor.classList.add('hit'); await wait(250); }
+  get()?.click(); await wait(500);
+}
+async function spot(sel, text){
+  const el = ROOT.querySelector(sel); show(el); el?.classList.add('spot');
+  try { await sayit(text); } finally { ROOT.querySelectorAll('.spot').forEach(x => x.classList.remove('spot')); }
+}
+const find = title => [...tasks.values()].find(t => t.title === title);
+const k = title => `main [data-k="${find(title).id}"]`;
+async function act(by, title, type, data, ms = 1300){ if (type !== 'catch') show(ROOT.querySelector(k(title))); commit(type, find(title).id, data, by); await wait(ms); }
+async function screen(name, v){
+  if (dlg.open) dlg.close();
+  const change = me !== name; tour.read[me] = maxSeq; me = name; view = v; who = ''; onlyStale = false; toastBox.hidden = true;
+  unread = [...events.values()].filter(e => e.seq > (tour.read[name] ?? tour.start) && mineToo(e, tasks.get(e.task)));
+  notices = unread.slice().reverse();
+  tour.who.textContent = name; render(); if (!tour.instant) scrollTo(0,0);
+  if (change && !tour.instant) { const s = h('div',{class:'scene'}, `${name}さんの画面`); ROOT.append(s); setTimeout(() => s.remove(), 1500); await wait(1500); }
+}
+function at(day, hour, min = 0){ const d = new Date(tour.monday); d.setDate(d.getDate()+day); d.setHours(hour, min, 0, 0); tour.clock = d.getTime(); render(); tick(); }
+const V = '説明会の会場をおさえる', A = '案内文のたたき台', M = '参加者名簿の更新', U = '受付の当番表', Q = 'よくある質問の更新';
+const SCENES = [
+ ['10人の部署', async () => {
+  await screen('高橋','board');
+  await sayit('10人の部署です。共有フォルダを、それぞれのPCのペタタスクで開いています。');
+  await spot('.rail','顔ぶれの行で、だれが何件持っているかがわかります。');
+ }],
+ ['振る', async () => {
+  await screen('高橋','board');
+  cap('高橋さんが、1行書いて鈴木さんに振ります。');
+  await point(quick);
+  const line = V+' @鈴木 金曜';
+  if (!tour.instant) for (let i = 1; i <= line.length; i++) { quick.value = line.slice(0,i); showHint(); await wait(75); }
+  quick.value = line; await press('.add .primary');
+  await wait(900);
+  await spot(k(V),'付箋が鈴木さんへ飛び、かんばんには「キャッチ待ち」で並びます。');
+  cap('議事録の3行を貼れば、3人にまとめて振れます。');
+  await point(quick); addLines([A+' @田中 水曜', M+' @伊藤', U+' @渡辺 木曜']); await wait(3200);
+ }],
+ ['届く', async () => {
+  await screen('鈴木','today');
+  await spot('.inbox','鈴木さんの画面に届きました。ブラウザのタブにも件数が出ます。');
+  cap('「受け取ったよ」を、ボタン1つで返します。');
+  await press('.inbox .catch'); await wait(1200);
+ }],
+ ['キャッチが見える', async () => {
+  await screen('高橋','board');
+  await spot(k(V),'高橋さんから見ると、鈴木さんのカードに「✓キャッチ」。伝わったかを聞き直さずに済みます。');
+  cap('ほかの人も、次々とキャッチ。'); if (!tour.instant) scrollTo(0,0); await wait(500);
+  await act('田中', A, 'catch', {}, 1500); await act('伊藤', M, 'catch', {}, 1500);
+  await press(bell); await sayit('振ったタスクの動きは「お知らせ」に残ります。'); dlg.close(); renderBell();
+  await spot(k(U),'渡辺さんだけ、まだキャッチ待ちです。');
+ }],
+ ['動く', async () => {
+  await screen('高橋','board');
+  cap('着手、返事待ち、完了。それぞれが動かすと、全員のかんばんに反映されます。');
+  await act('鈴木', V, 'set', {status:'doing'}); await act('田中', A, 'set', {status:'doing'});
+  await act('伊藤', M, 'set', {status:'wait',waitFor:'総務の確認'}, 1800);
+  await spot(k(M),'「待ち」には相手も書けます。止まっている理由がひと目でわかります。');
+  at(0,15); await act('田中', A, 'set', {status:'done'}, 1800);
+ }],
+ ['同時に触る', async () => {
+  await screen('高橋','board');
+  await spot(k(Q),'同じタスクを、中村さんと小林さんが同時に触ったら？');
+  const t = find(Q), d = new Date(tour.monday); d.setDate(d.getDate()+10);
+  commit('set', t.id, {due:ymd(d)}, '中村'); commit('comment', t.id, {text:'問い合わせの多い順に並べました'}, '小林'); await wait(700);
+  detail(t.id); show(form.log); form.log.scrollIntoView?.({block:'nearest'});
+  toastBox.hidden = true;
+  await sayit('1操作が1ファイルなので、期限の変更もコメントも、両方残ります。'); dlg.close();
+ }],
+ ['付箋から', async () => {
+  await screen('高橋','board'); tour.tray = true; render();
+  cap('付箋アプリで出た話も、そのままタスクに。');
+  await press('[data-k=noten2]'); await wait(2200); tour.tray = false; render();
+ }],
+ ['置き去りにしない', async () => {
+  await screen('高橋','board'); at(1,9,30);
+  await spot(k(U),'翌朝。渡辺さんの分は、まだキャッチされていません。急なお休みでした。');
+  cap('山本さんに振り直します。');
+  await act('高橋', U, 'set', {assignee:'山本'}, 1800); await act('山本', U, 'catch', {}, 1500); await act('山本', U, 'set', {status:'doing'}, 1500);
+ }],
+ ['はがれかけ', async () => {
+  await screen('高橋','board');
+  const inst = tour.instant; tour.instant = true;           // 数日分をまとめて進める
+  at(1,14); commit('set', find(V).id, {status:'wait',waitFor:'管理部の回答'}, '鈴木');
+  at(2,11); commit('set', find(V).id, {status:'done'}, '鈴木'); at(3,10); commit('set', find(U).id, {status:'done'}, '山本');
+  at(4,16); for (const t of live()) if (['doing','wait'].includes(t.status) && t.title !== M) commit('ping', t.id, {}, t.assignee);
+  for (const t of live()) if (uncaught(t)) commit('catch', t.id, {}, t.assignee);
+  at(7,9); tour.instant = inst; toastBox.hidden = true; unread = []; render(); tick();
+  await sayit('1週間後。会場も当番表も、もう「できた」に。');
+  await spot(k(M),'一方、伊藤さんの名簿は平日5日動きなし。付箋がはがれかけて、自分から目立ちます。');
+  await act('高橋', M, 'comment', {text:'総務には私からも声をかけますね'}, 1200);
+  await sayit('高橋さんがひと声。責めるためではなく、助けに入るための目印です。');
+  await act('伊藤', M, 'set', {status:'done'}, 1500);
+ }],
+ ['道のり', async () => {
+  await screen('高橋','board');
+  cap('鈴木さんの「会場をおさえる」を開いてみます。'); await press(k(V));
+  await spot('.steps','振ってから完了まで、主な動きが1本の道のりで残ります。引き継ぎや振り返りにも使えます。');
+  dlg.close(); await press(`[data-k="clap${find(V).id}"]`);
+  await sayit('最後に「👏 ありがとう」。だれが押したかも見えます。');
+ }],
+ ['報告も自動', async () => {
+  await screen('高橋','board');
+  cap('週の終わりの報告は、このボタンです。'); await press('[data-k=rep]');
+  await sayit('1週間の報告文もボタン1つ。報告のためだけの更新は、もういりません。');
+  dlg.close(); tour.ended = true; tour.paused = true; stage.cap.textContent = '以上です。次は、自分で触ってみませんか？'; tick();
+ }]];
+
+const stage = h('section',{class:'stage','aria-label':'デモの操作'}); stage.cap = h('p',{class:'cap','aria-live':'polite'});
+const shield = h('div',{class:'shield',onclick:() => { if (!tour.ended) { tour.paused = !tour.paused; tick(); } }});
+const cursor = h('div',{class:'cursor'});
+cursor.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26"><path d="M2 1l7 19 3-8 8-3z" fill="#1d2b2a" stroke="#fff" stroke-width="1.6"/></svg>';
+function tick(){
+  if (!tour || tour.instant) return;
+  const d = new Date(tour.clock), f = document.activeElement?.dataset?.d;
+  const b = (id,l,fn,p={}) => h('button',{...p,'data-d':id,onclick:fn}, l);
+  stage.replaceChildren(
+    h('div',{class:'top'}, h('span',{}, '画面：', tour.who, 'さん'), h('span',{}, `${md(ymd(d))} ${pad(d.getHours())}:${pad(d.getMinutes())}`), h('span',{}, '自動再生デモ。登場する人と内容は架空です')),
+    stage.cap,
+    h('div',{class:'ctl'},
+      tour.ended ? b('play','もう一度見る',() => play(0),{class:'go'}) : b('play', tour.paused ? '▶ 再生' : '❚❚ 一時停止', () => { tour.paused = !tour.paused; tick(); },{class:'go'}),
+      SCENES.map(([l],i) => b('s'+i, l, () => play(i), {'aria-current':String(i===tour.i)})), h('span',{class:'grow'}),
+      b('speed', `速さ ${tour.speed}倍`, () => { tour.speed = {1:1.5,1.5:2,2:.75,.75:1}[tour.speed]; tick(); }), b('end', tour.ended ? '自分で触る' : 'デモを終わる', () => endTour(), {class:tour.ended?'go':''})));
+  if (f) stage.querySelector(`[data-d="${f}"]`)?.focus();
+}
+async function play(from){
+  const r = ++run, speed = tour.speed;
+  const mon = new Date(); mon.setHours(9,0,0,0); mon.setDate(mon.getDate()+(8-mon.getDay())%7);
+  Object.assign(tour, { monday:mon.getTime(), clock:mon.getTime(), instant:true, paused:false, ended:false, tray:false, last:null, read:{}, i:from, speed });
+  ROOT.querySelectorAll('.fly,.pop,.scene').forEach(x => x.remove());
+  if (dlg.open) dlg.close();
+  events = new Map(); maxSeq = 0; usedNotes = new Set(); unread = []; notices = []; quick.value = ''; allDone = false; me = '高橋';
+  tourSeed(); tour.start = maxSeq; rebuild();
+  try {
+    for (let i = 0; i < SCENES.length; i++) {
+      if (i === from) { tour.instant = false; stage.cap.textContent = ''; toastBox.hidden = true; quick.value = ''; showHint(); render(); }
+      tour.i = i; tick();
+      await SCENES[i][1](); alive(r);
+      quick.value = ''; showHint();
+    }
+  } catch (e) { if (!(e instanceof Stop)) throw e; }
+}
+function startTour(){
+  if (tour) return play(0);
+  if (pending.length) return toast('保存中の操作があります。保存が終わってからデモを始めてください');
+  if (dlg.open) dlg.close();
+  const keep = { me, staleDays, handle:mode === 'shared' ? savedHandle : null };
+  gen++; busy = false; mode = 'demo'; staleDays = 5; conn = { dir:null, name:'', error:'', bad:0 };
+  tour = { keep, speed:1, who:h('b') };
+  app.inert = true; ROOT.classList.add('tour'); ROOT.append(shield, cursor, stage);
+  play(0);
+}
+function endTour(back = true){
+  if (!tour) return;
+  run++; const { keep } = tour; tour = null; me = keep.me; staleDays = keep.staleDays;
+  app.inert = false; ROOT.classList.remove('tour'); shield.remove(); cursor.remove(); stage.remove();
+  ROOT.querySelectorAll('.fly,.pop,.scene').forEach(x => x.remove());
+  if (dlg.open) dlg.close();
+  events = new Map(); maxSeq = 0; usedNotes = new Set(); unread = []; notices = []; toastBox.hidden = true; quick.value = ''; view = 'today'; who = ''; onlyStale = false;
+  seed(); rebuild(); showHint(); render(); scrollTo(0,0);
+  if (back && keep.handle) connect(keep.handle);
+}
+function tourSeed(){
+  const add = (id, ago, by, data, ...more) => { for (const [a,b,type,d] of [[ago,by,'create',data], ...more])
+    put({ v:1, id:uid(), seq:maxSeq+1, ts:tour.clock-a*DAY+3600000, by:b, type, task:id, data:d }); };
+  const day = n => ymd(new Date(tour.clock+n*DAY));
+  add('t1',4,'佐藤',{title:'月次データの確認',assignee:'佐藤',due:day(8),status:'doing'},[3,'佐藤','ping',{}]);
+  add('t2',5,'高橋',{title:Q,assignee:'中村',due:day(8),status:'todo'},[4,'中村','catch',{}],[3,'中村','set',{status:'doing'}]);
+  add('t3',4,'小林',{title:'備品の棚卸し',assignee:'小林',due:day(9),status:'todo'});
+  add('t4',6,'高橋',{title:'研修資料の印刷手配',assignee:'加藤',due:'',status:'todo'},[5,'加藤','catch',{}],[3,'加藤','set',{status:'wait',waitFor:'印刷所の見積'}]);
+  add('t5',3,'山本',{title:'朝会の進行表',assignee:'山本',due:day(10),status:'todo'});
+}
+addEventListener('keydown', e => {
+  if (!tour || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === ' ' && e.target.tagName !== 'BUTTON' && !tour.ended) { e.preventDefault(); shield.click(); }
+  if (e.key === 'ArrowRight') play(Math.min(SCENES.length-1, tour.i+1));
+  if (e.key === 'ArrowLeft') play(Math.max(0, tour.i-1));
+  if (e.key === 'Escape') endTour();
+});
+
+window.PetaTask = { demo:() => startTour(), connect, addFromSticky, setUser(n){ me = String(n); store.set('name', me); render(); } };
 seed(); rebuild(); showHint(); render();
 idb('get').then(x => { if (x) { savedHandle = x; renderConn(); } });
+if (location.hash === '#demo') startTour();
 let shownDay = today();
 setInterval(() => { if (today() !== shownDay) { shownDay = today(); render(); } }, 60000);
 })();
