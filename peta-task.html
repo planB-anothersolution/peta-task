@@ -1074,7 +1074,7 @@ function voices(){
 const voice = () => { const l = voices(), n = store.get('voiceName'); return l.find(v => v.name === n) || l[0]; };
 let voiceOn = store.get('voice') !== 'off', voiceBlocked = false;
 // 読みまちがえやすい語だけ、ひらがなにして渡す
-const YOMI = [[/[✓👏「」]/gu,' '],[/空(?=[いき])/g,'あ'],[/振(?=[らりるっ])/g,'ふ'],[/載せ/g,'のせ'],[/主な/g,'おもな'],[/1操作が1ファイル/g,'いち操作が、いちファイル'],[/人ほど/g,'ひとほど'],[/PC/g,'ピーシー']];
+const YOMI = [[/(?<=\p{Script=Han})表(?![示情現面])/gu,'ひょう'],[/[✓👏「」]/gu,' '],[/空(?=[いき])/g,'あ'],[/振(?=[らりるっ])/g,'ふ'],[/載せ/g,'のせ'],[/主な/g,'おもな'],[/1操作が1ファイル/g,'いち操作が、いちファイル'],[/人ほど/g,'ひとほど'],[/PC/g,'ピーシー']];
 const reading = t => YOMI.reduce((s,[a,b]) => s.replace(a,b), t);
 function hush(){ if (tour?.sp) { tour.sp.u.onend = tour.sp.u.onerror = null; tour.sp = null; } try { speechSynthesis.cancel(); } catch {} }
 function utter(text){
